@@ -1,7 +1,6 @@
 // ASSIGNMENT 6: store project content in an array of objects.
 
 
-console.log("script.js is connected");
 // Remember which filters the user selected
 let selectedFilters = [];
 
@@ -16,7 +15,17 @@ if (container) {
 // Find the count and the remaining filter buttons.
 const activityCount = document.getElementById("activity-count");
 const emptyMessage = document.getElementById("empty-message");
-const hourButton = document.getElementById("hour-filter");
+const durationButtons = document.querySelectorAll("[data-duration]");
+const initialTime = new URLSearchParams(window.location.search).get("time");
+let maxDuration = null;
+
+// Start with free activities that fit the available time picked on the welcome page.
+durationButtons.forEach(function (button) {
+  if (button.dataset.duration === initialTime) {
+    maxDuration = Number(button.dataset.duration);
+    selectedFilters.push("free");
+  }
+});
 const budgetButton = document.getElementById("budget-filter");
 const allButton = document.getElementById("all-filter");
 // Week 10: Read what the user types in the activity search box.
@@ -38,7 +47,6 @@ soloButton.addEventListener("click", function() {
     // Add Solo without removing other filters.
     selectedFilters.push("solo");
   }
-  console.log(selectedFilters);
      // Redraw the cards, count, and selected buttons from the new state.
   render();
   }); //End click event.
@@ -57,21 +65,17 @@ soloButton.addEventListener("click", function() {
     selectedFilters.push("free");
   }
 
-  console.log(selectedFilters);
   // Redraw the cards, count, and selected buttons from the new state.
   render();
 });
 
-// Toggle the one-hour filter.
-hourButton.addEventListener("click", function () {
-  if (selectedFilters.includes("1h")) {
-    selectedFilters = selectedFilters.filter(function (item) {
-      return item !== "1h";
-    });
-  } else {
-    selectedFilters.push("1h");
-  }
-  render();
+// Only one maximum duration can apply at a time.
+durationButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    const duration = Number(button.dataset.duration);
+    maxDuration = maxDuration === duration ? null : duration;
+    render();
+  });
 });
 
 // Toggle the under-$20 filter.
@@ -89,6 +93,7 @@ budgetButton.addEventListener("click", function () {
 // Clear all filters.
 allButton.addEventListener("click", function () {
   selectedFilters = [];
+  maxDuration = null;
   render();
 });
 
@@ -114,7 +119,7 @@ function render() {
     if (selectedFilters.includes("free") && quest.cost !== 0) {
       matches = false;
     }
-    if (selectedFilters.includes("1h") && quest.duration > 60) {
+    if (maxDuration !== null && quest.duration > maxDuration) {
       matches = false;
     }
     if (selectedFilters.includes("budget") && quest.cost >= 20) {
@@ -142,7 +147,8 @@ function render() {
 
       const duration = document.createElement("p");
       duration.className = "quest-meta";
-      duration.textContent = quest.duration + " minutes · " + quest.category;
+      const price = quest.cost === 0 ? "Free" : "$" + quest.cost;
+      duration.textContent = quest.duration + " minutes · " + price;
 
       const description = document.createElement("p");
       description.className = "quest-description";
@@ -160,7 +166,7 @@ function render() {
   });
 
   // Update the count from the cards added above.
-  activityCount.textContent = shown + " activities";
+  activityCount.textContent = shown + (shown === 1 ? " activity" : " activities");
 
   // Show a message when no Quest matches the selected filters.
   if (shown === 0) {
@@ -182,11 +188,11 @@ function render() {
     freeButton.classList.remove("is-selected");
   }
 
-  if (selectedFilters.includes("1h")) {
-    hourButton.classList.add("is-selected");
-  } else {
-    hourButton.classList.remove("is-selected");
-  }
+  durationButtons.forEach(function (button) {
+    const isSelected = Number(button.dataset.duration) === maxDuration;
+    button.classList.toggle("is-selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
 
   if (selectedFilters.includes("budget")) {
     budgetButton.classList.add("is-selected");
@@ -194,7 +200,10 @@ function render() {
     budgetButton.classList.remove("is-selected");
   }
 
-  if (selectedFilters.length === 0) {
+  soloButton.setAttribute("aria-pressed", String(selectedFilters.includes("solo")));
+  freeButton.setAttribute("aria-pressed", String(selectedFilters.includes("free")));
+  budgetButton.setAttribute("aria-pressed", String(selectedFilters.includes("budget")));
+  if (selectedFilters.length === 0 && maxDuration === null) {
     allButton.classList.add("is-selected");
   } else {
     allButton.classList.remove("is-selected");

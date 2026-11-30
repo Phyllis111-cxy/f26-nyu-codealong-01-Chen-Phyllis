@@ -581,3 +581,26 @@ span.time-chip{display:inline-flex;align-items:center;justify-content:center}
 .is-hidden {
   display: none;
 }
+
+/* Keep search, filter controls, and activity copy readable on small screens. */
+#quest-search,
+#empty-message,
+.explore-intro p,
+.surprise-banner p,
+.quest-description {
+  font-size: 16px;
+}
+
+#time-buttons .time-chip {
+  min-height: 44px;
+}
+
+.nav-link[aria-disabled="true"] {
+  color: var(--muted);
+  cursor: default;
+}
+
+.nav-link small {
+  font-size: 10px;
+  line-height: 1.1;
+}
