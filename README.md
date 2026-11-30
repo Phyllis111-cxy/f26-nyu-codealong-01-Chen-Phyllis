@@ -1,17 +1,34 @@
 # NYC Side Quest
 
 **Phyllis Chen — Introduction to Coding for Learning Designers**
-**Live site:** Not published yet.
+**Live site:** [NYC Side Quest](https://phyllis111-cxy.github.io/f26-nyu-codealong-01-Chen-Phyllis/)
 
 ## Project Log
 
 ## Week 11
 
-### Week 11 Project Log
+### Week 11 — November 29, 2026
 
-The audit showed that Explore can already narrow the list to a free, one-hour solo activity. The biggest gap is on the welcome page. It asks how much time the user has, but the time options do not respond, so the user has to continue to Explore and set a filter there.
+**Main user story:** As a college student or young adult in NYC, I want to find a free side quest based on my available time, energy level, and who I am with, so that I can quickly decide what to do without searching through many different websites.
 
-The most surprising finding was how early the flow stalled. Once the Explore filters were applied, they narrowed the list to one relevant activity. The first screen made it hard to tell how to get there.
+**Live page:** [NYC Side Quest on GitHub Pages](https://phyllis111-cxy.github.io/f26-nyu-codealong-01-Chen-Phyllis/)
+
+**Punch list results**
+
+- **Must-ship items finished:** Connected the welcome time choices to Explore, added two-hour and four-hour filters, removed the inactive More button, and added prices to the quest cards, including a Free label.
+- **Items I cut, and why:** Energy level, friends, and date filters need more details for each activity. I kept Solo and focused this release on finding a free quest within the time available. I removed Tonight and This Weekend because the current activity data has no dates or opening hours.
+
+**What the user test showed:** The first problem was the welcome page. The time choices looked clickable, but tapping one had no effect. It was also unclear where to find a two-hour activity or confirm that it was free. Explore now starts with the chosen time and the Free filter selected when entered from a timed welcome choice. The cards show the duration and cost.
+
+**Live retest:** I checked the site at 375px and 1440px. A one-hour choice returned West Village Walk, a two-hour choice also returned Explore DUMBO, and a half-day choice added Brooklyn Bridge Stroll. An unmatched search showed a recovery message, and clearing the search restored the results. The browser reported no Console errors during the retest.
+
+**What changed since my Week 4 mockup, and why:** The welcome page now asks only how much time the user has. Explore adds search, working filters, prices, and a message for when no results match. I kept Calendar as a labeled preview and marked Collection as coming soon so visitors know which parts they can use today.
+
+**The hardest problem this semester, and how I solved it:** I had to keep the selected filters, visible cards, and result count in sync as more controls were added. I used one render function to update all three from the same filter and search state. The welcome page passes the initial duration to Explore so the first render uses the visitor's choice.
+
+**What I'd build next if I had more time:** I would add energy and group-size information to each activity, then use another test to see which filters make it easier to choose a quest.
+
+**AI use:** I used Codex to test the live flow, implement and verify the Week 11 changes, and draft this log using my project notes.
 
 ### User Story Audit
 
@@ -20,19 +37,19 @@ The most surprising finding was how early the flow stalled. Once the Explore fil
 As a college student or young adult in NYC, I want to find a free side quest based on my available time, energy level, and who I am with, so that I can quickly decide what to do without searching through many different websites.
 
 **Criterion 1 — The user can select how much free time they have.**  
-**Status — 🟡 Partly.** The `1h` filter on Explore works. The time choices on the welcome page do not respond, and Explore has no two-hour filter.
+**Status — ✅ Done.** The welcome page offers one hour, two hours, and half a day. Each choice applies the matching maximum duration in Explore, where users can change or clear it.
 
 **Criterion 2 — The user can select their energy level and whether they are alone, with friends, or on a date.**  
-**Status — 🟡 Partly.** The `Solo` filter works. There are no options for energy level, friends, or dates.
+**Status — Solo is supported. Energy level, friends, and dates were cut.** Adding those filters would require collecting more information about each activity. See Cut below.
 
 **Criterion 3 — After submitting their choices, the website displays at least one side quest that matches their selections.**  
-**Status — 🟡 Partly.** Explore updates the cards as filters change. Combining `1h`, `Free`, and `Solo` showed one match, West Village Walk. The full set of choices from Assignment 1 is not available yet.
+**Status — ✅ Done for the shipped filters.** A one-hour choice shows West Village Walk, and a two-hour choice also shows Explore DUMBO. Each card shows its cost. If a filter or search has no matches, Explore explains how to try again.
 
 ### User Test Notes
 
 **Maker** — Phyllis Chen  
 **Test setup** — Live GitHub Pages site at a 375px viewport  
-**Who the user is** — Yurui Hu
+**Who the user is** — An NYC college student or young adult looking for a free activity that fits their available time.
 
 **Task 1 — You have one free hour after class, you’re on your own, and you don’t have much energy. Find one free NYC activity you’d actually do.**
 
@@ -52,18 +69,19 @@ As a college student or young adult in NYC, I want to find a free side quest bas
 
 #### Must ship
 
-- [ ] Make the welcome time choices interactive and carry the selected time into Explore. (Story audit and Task 1)
-- [ ] Let users filter for activities that fit within two hours. (Story audit and Task 2)
-- [ ] Remove the inactive `More` button or give it a clear function. (Task 2)
-- [ ] Add a visible `Free` label to free activity cards so users can confirm the cost. (Story audit)
+- [x] Make the welcome time choices interactive and carry the selected time into Explore. (Story audit and Task 1)
+- [x] Let users filter for activities that fit within two hours. (Story audit and Task 2)
+- [x] Remove the inactive `More` button or give it a clear function. (Task 2)
+- [x] Add a visible `Free` label to free activity cards so users can confirm the cost. (Story audit)
 
 #### Nice to have
 
-- [ ] Label the Calendar as a preview and mark Collection as coming soon.
+- [x] Label the Calendar as a preview and mark Collection as coming soon.
 
 #### Cut
 
-- Energy level, friends, and date filters. These need additional information for each activity. For this release, the finder will focus on available time, cost, and the existing Solo filter.
+- Energy level, friends, and date filters. These need additional information for each activity. For this release, the finder focuses on available time, cost, and the existing Solo filter.
+- Tonight and This Weekend. The activity data records estimated durations but has no dates or opening hours.
 
 ### Week 10 — November 22, 2026
 
