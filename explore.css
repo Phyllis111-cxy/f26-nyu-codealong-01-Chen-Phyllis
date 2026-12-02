@@ -485,19 +485,44 @@ html:has(.quest-dialog[open]){
 .quest-details dd{
   margin:0;
   overflow-wrap:anywhere}
+.quest-about{
+  font-size:16px;
+  margin:0 0 4px}
+#quest-dialog-description{
+  margin:0}
 .quest-source{
   margin-bottom:0;
-  font-size:14px}
+  font-size:14px;
+  overflow-wrap:anywhere}
 .quest-source a{
+  display:inline-block;
   color:#77500d;
-  text-underline-offset:3px}
-.dialog-action{
-  background:#ffc83d;
-  border:1px solid #1a1a1a;
-  border-radius:99px;
-  padding:12px 20px;
-  font-weight:800;
-  margin-top:12px}
+  text-underline-offset:3px;
+  margin-inline-start:4px}
+.quest-dialog .dialog-action{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  margin-top:16px;
+  padding:12px 16px;
+  border:1px solid var(--ink);
+  border-radius:12px;
+  background:var(--brand-yellow);
+  color:#000;
+  font-weight:800}
+.quest-dialog .dialog-action:disabled{
+  cursor:default;
+  filter:none}
+.quest-dialog .dialog-action svg{
+  width:20px;
+  height:20px;
+  flex:none}
+#quest-calendar-status{
+  margin:6px 0 0;
+  font-size:12px;
+  text-align:center}
 .toast{
   position:fixed;
   left:50%;
@@ -715,22 +740,25 @@ span.time-chip{display:inline-flex;align-items:center;justify-content:center}
     flex-wrap: wrap;
     gap: 4px;
     align-items: flex-start;
-    margin-bottom: 12px;
+    margin-bottom: 5px;
 }
 
-.quest-borough {
-    background-color: #eae4d8;
-}
+.quest-borough[data-borough="MAN"] { background-color: #E6DFD1; }
+.quest-borough[data-borough="BK"] { background-color: #E6DCD8; }
+.quest-borough[data-borough="QNS"] { background-color: #DDE3D8; }
+.quest-borough[data-borough="BX"] { background-color: #E8E1CF; }
+.quest-borough[data-borough="SI"] { background-color: #DCE3E8; }
 
 .quest-date {
     font-size: 11px;
     line-height: 1.3;
     margin: 0;
+    color: var(--muted);
 }
 
 .quest-card .quest-price.is-free,
 .quest-details .is-free {
-    color: #1c5a38;
+    color: #42703E;
     font-weight: 700;
 }
 

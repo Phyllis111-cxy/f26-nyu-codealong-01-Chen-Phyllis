@@ -273,3 +273,21 @@ Changes: I used a one-column Grid for the outer layout of Explore and Calendar. 
 Challenge: I had to remove the old header margin so it would not add extra space on top of the Grid gap. I also found that listing Inter in the CSS does not mean the browser is actually using it.
 
 Next steps at the time: Check the responsive rule and spacing against my Assignment 4 notes. Prepare the 1440px comparison screenshot and a layout note of no more than 150 words. The page-section comparison and partner spot-check were completed.
+
+## Surprise Me card art
+
+The original 1909 Rider–Waite–Smith illustrations are by Pamela Colman Smith
+and are in the U.S. public domain. The 22 upright Major Arcana images used
+here are the digitally cleaned, resized, and bordered scans by Luciella
+Elisabeth Scarlett. She makes the pack available for personal and commercial
+use, including incorporation into games and apps. She expressly releases
+her companion card-back design under
+[CC0](https://creativecommons.org/publicdomain/zero/1.0/). The CC0 statement
+here applies to the card back. See the
+[original download and terms](https://luciellaes.itch.io/rider-waite-smith-tarot-cards-cc0)
+and the [U.S. Copyright Office guidance](https://www.copyright.gov/circs/circ22.pdf).
+
+The card readings and activity-category pairings are original to NYC Side
+Quest. The draw is a reflection exercise. Recommendations use the active
+Explore filters and the NYC opening-day information on file. Visit the
+activity source for schedule changes and reservations.

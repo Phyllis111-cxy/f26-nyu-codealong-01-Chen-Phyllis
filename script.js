@@ -14,13 +14,13 @@ const quests = [
     "friends": true,
     "energy": "Low",
     "cost": 0,
-    "location": "UGG Fifth Avenue",
+    "location": "UGG Fifth Avenue, 530 Fifth Avenue, New York, NY 10036",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-12-04",
     "endDate": "2026-12-24",
     "openingHours": "10 AM - 7 PM",
-    "rsvp": "Check source",
+    "rsvp": "Walk-in, no reservation required",
     "source": "Hey Free NYC",
     "eventLink": "https://heyfreenyc.com/events/free-holiday-card-station-ugg-nyc-2026",
     "stamp": "Holiday Card Maker",
@@ -35,15 +35,15 @@ const quests = [
     "friends": true,
     "energy": "Low",
     "cost": 0,
-    "location": "Hudson Yards Public Square",
+    "location": "Public Square & Gardens at Hudson Yards",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-12-03",
     "endDate": "2026-12-30",
     "openingHours": "Check source",
     "rsvp": "Check source",
-    "source": "Hey Free NYC",
-    "eventLink": "https://heyfreenyc.com/events/free-holiday-carousel-rides",
+    "source": "Hudson Yards",
+    "eventLink": "https://www.hudsonyardsnewyork.com/shine-bright-hudson-yards/",
     "stamp": "Carousel Rider",
     "description": "Enjoy a free carousel ride at Hudson Yards."
   },
@@ -56,15 +56,15 @@ const quests = [
     "friends": true,
     "energy": "Low",
     "cost": 0,
-    "location": "TESO Life - check event listing",
-    "borough": "",
+    "location": "TESO Life Koreatown, 1265 Broadway, New York, NY 10001",
+    "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-12-01",
     "endDate": "2026-12-28",
-    "openingHours": "Check source",
-    "rsvp": "Check source",
+    "openingHours": "Daily, 3–8 PM. Giveaway hours vary.",
+    "rsvp": "Walk-ins welcome",
     "source": "The City Edit",
-    "eventLink": "https://www.thecityeditnyc.com/freebies",
+    "eventLink": "https://www.thecityeditnyc.com/event/melixir-teso-life-koreatown-holiday-pop-up-2026",
     "stamp": "Beauty Explorer",
     "description": "Discover a seasonal skincare brand pop-up."
   },
@@ -77,7 +77,7 @@ const quests = [
     "friends": true,
     "energy": "Medium",
     "cost": 0,
-    "location": "Union Square Park",
+    "location": "Union Square Park, 14th Street & Union Square West",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-11-12",
@@ -98,7 +98,7 @@ const quests = [
     "friends": true,
     "energy": "Low",
     "cost": 0,
-    "location": "Bryant Park",
+    "location": "Bryant Park, 42nd Street & Sixth Avenue",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-10-28",
@@ -140,7 +140,7 @@ const quests = [
     "friends": true,
     "energy": "Medium",
     "cost": 0,
-    "location": "Columbus Circle",
+    "location": "Columbus Circle, 59th Street & Broadway",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-12-01",
@@ -161,10 +161,10 @@ const quests = [
     "friends": true,
     "energy": "Medium",
     "cost": 0,
-    "location": "Herald Square",
+    "location": "Herald Square, 34th Street & Broadway",
     "borough": "Manhattan",
     "eventType": "Limited",
-    "startDate": "2026-12-03",
+    "startDate": "2026-12-02",
     "endDate": "2027-01-02",
     "openingHours": "Check source",
     "rsvp": "Not required",
@@ -189,8 +189,8 @@ const quests = [
     "endDate": "2027-01-07",
     "openingHours": "Check source",
     "rsvp": "Check source",
-    "source": "The City Edit",
-    "eventLink": "https://www.thecityeditnyc.com/freebies",
+    "source": "Hudson Yards",
+    "eventLink": "https://www.hudsonyardsnewyork.com/shine-bright-hudson-yards/",
     "stamp": "City Lights Collector",
     "description": "Discover festive lights and holiday decorations."
   },
@@ -203,15 +203,15 @@ const quests = [
     "friends": true,
     "energy": "Medium",
     "cost": 0,
-    "location": "Chinatown - check event listing",
+    "location": "Welcome to Chinatown Hub, 115 Bowery",
     "borough": "Manhattan",
     "eventType": "Limited",
     "startDate": "2026-11-20",
     "endDate": "2026-12-24",
     "openingHours": "Check source",
     "rsvp": "Check source",
-    "source": "The City Edit",
-    "eventLink": "https://www.thecityeditnyc.com/freebies",
+    "source": "Welcome to Chinatown",
+    "eventLink": "https://welcometochinatown.com/holiday-market-2026",
     "stamp": "Chinatown Holiday Hunter",
     "description": "Discover local makers and small businesses in Chinatown."
   },
@@ -231,8 +231,8 @@ const quests = [
     "endDate": "2026-12-20",
     "openingHours": "Selected dates - check source",
     "rsvp": "Check source",
-    "source": "The City Edit",
-    "eventLink": "https://www.thecityeditnyc.com/freebies",
+    "source": "Empire Stores",
+    "eventLink": "https://www.empirestoresdumbo.com/events/fad-market-holiday-pop-up-dumbo",
     "stamp": "Brooklyn Maker Hunter",
     "description": "Browse creative goods from independent makers."
   },
@@ -248,12 +248,12 @@ const quests = [
     "location": "Bella Abzug Park",
     "borough": "Manhattan",
     "eventType": "Limited",
-    "startDate": "2026-11-28",
+    "startDate": "2026-11-21",
     "endDate": "2026-12-13",
     "openingHours": "Selected dates - check source",
     "rsvp": "Check source",
-    "source": "The City Edit",
-    "eventLink": "https://www.thecityeditnyc.com/freebies",
+    "source": "Holidays At The Park",
+    "eventLink": "https://holidaysattheparknyc.com/",
     "stamp": "Holiday Park Explorer",
     "description": "Enjoy seasonal activities in a neighborhood park."
   },
@@ -482,7 +482,7 @@ const quests = [
     "friends": true,
     "energy": "Low",
     "cost": 10,
-    "location": "215 Centre Street",
+    "location": "Museum of Chinese in America, 215 Centre Street, New York, NY 10013",
     "borough": "Manhattan",
     "eventType": "Anytime",
     "startDate": "",
@@ -490,7 +490,7 @@ const quests = [
     "openingHours": "Check museum hours",
     "rsvp": "Check source",
     "source": "Museum of Chinese in America",
-    "eventLink": "https://www.mocanyc.org/",
+    "eventLink": "https://www.mocanyc.org/visit/plan-your-visit/",
     "stamp": "Chinatown Story Collector",
     "description": "Discover Chinese American history. Estimated student admission: $10."
   },
@@ -522,6 +522,9 @@ const quests = [
 // activity's opening days are unknown, even if it has a listed date range.
 // Weekdays use 0 for Sunday through 6 for Saturday.
 const questSchedules = {
+  3: {
+    daily: true
+  },
   5: {
     daily: true,
     source: "Bryant Park",
@@ -534,6 +537,14 @@ const questSchedules = {
     source: "Grand Central Terminal",
     link: "https://grandcentralterminal.com/event/2026-holiday-fair/",
     hours: "Monday–Saturday, 10 AM – 7 PM. Sundays, 11 AM – 6 PM. See source for holiday hours."
+  },
+  11: {
+    daily: true,
+    hours: "Daily, 11 AM – 6 PM"
+  },
+  12: {
+    weekdays: [0, 6],
+    hours: "Saturdays and Sundays, noon – 5 PM"
   },
   13: {
     weekdays: [5],
@@ -605,6 +616,13 @@ const questSchedules = {
     hours: "Daily, 10 AM – 5 PM. Closed December 25.",
     rsvp: "No ticket required."
   },
+  23: {
+    weekdays: [0, 3, 4, 5, 6],
+    closedDates: ["2026-11-26"],
+    closedMonthDays: ["12-24", "12-25", "01-01"],
+    hours: "Wednesday–Saturday, 11 AM – 6 PM. Sunday, 11 AM – 4 PM.",
+    rsvp: "Reservations required for groups of 8 or more. See source for individual tickets."
+  },
   24: {
     daily: true,
     source: "Roosevelt Island Operating Corporation",
@@ -619,6 +637,31 @@ const newYorkDateFormatter = new Intl.DateTimeFormat("en-US", {
   month: "2-digit",
   day: "2-digit"
 });
+
+const questDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC"
+});
+
+const boroughLabels = {
+  Manhattan: "MAN",
+  Brooklyn: "BK",
+  Queens: "QNS",
+  Bronx: "BX",
+  "Staten Island": "SI"
+};
+
+const weekdayLabels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// These references lead to a directory or homepage, so label them accordingly.
+const generalQuestSources = [
+  "https://www.thecityeditnyc.com/freebies",
+  "https://urbanspacemarkets.com/pages/choose-your-market",
+  "https://www.newyorkexplained.com/guides/nyc-holiday-markets/",
+  "https://www.nyc.gov/site/dcla/resources/free-and-suggested-admission.page"
+];
 
 function newYorkDateKey(now = new Date()) {
   const parts = {};
@@ -682,10 +725,12 @@ if (container) {
   const moreChoices = moreFilters.querySelectorAll("[data-filter]");
   const categoryButtons = moreFilters.querySelectorAll("[data-category-filter]");
   const dialog = document.getElementById("quest-dialog");
+  const dialogBorough = document.getElementById("quest-dialog-borough");
   const dialogCategory = document.getElementById("quest-dialog-category");
   const dialogTitle = document.getElementById("quest-dialog-title");
   const dialogDetails = document.getElementById("quest-details");
   const dialogDescription = document.getElementById("quest-dialog-description");
+  const dialogSourceName = document.getElementById("quest-source-name");
   const dialogSource = document.getElementById("quest-source-link");
 
   let searchText = "";
@@ -832,6 +877,7 @@ if (container) {
     });
 
     visibleQuests.forEach(function (quest) {
+      const schedule = questSchedules[quest.id];
       const card = document.createElement("article");
       card.className = "quest-card";
       card.dataset.questId = quest.id;
@@ -845,6 +891,23 @@ if (container) {
       category.textContent = quest.category;
       category.setAttribute("data-category", quest.category);
 
+      const tags = document.createElement("div");
+      tags.className = "quest-tags";
+      const boroughCode = boroughLabels[quest.borough];
+      if (boroughCode) {
+        const borough = document.createElement("span");
+        borough.className = "quest-borough";
+        borough.dataset.borough = boroughCode;
+        borough.title = quest.borough;
+        borough.textContent = boroughCode;
+        tags.appendChild(borough);
+      }
+      tags.appendChild(category);
+
+      const date = document.createElement("p");
+      date.className = "quest-date";
+      date.textContent = questDateLabel(quest, schedule);
+
       const copy = document.createElement("div");
       copy.className = "quest-text";
 
@@ -852,18 +915,25 @@ if (container) {
       title.className = "quest-title";
       title.textContent = quest.title;
 
-      const duration = document.createElement("p");
-      duration.className = "quest-meta";
-      const price = quest.cost === 0 ? "Free" : "$" + quest.cost;
-      duration.textContent = quest.duration + " minutes · " + price;
+      const meta = document.createElement("p");
+      meta.className = "quest-meta";
+      const duration = document.createElement("span");
+      duration.className = "quest-duration";
+      duration.textContent = quest.duration + " minutes";
+      const price = document.createElement("span");
+      price.className = "quest-price";
+      price.textContent = questPriceLabel(quest, schedule);
+      price.classList.toggle("is-free", price.textContent === "Free");
+      meta.append(duration, " · ", price);
 
       const description = document.createElement("p");
       description.className = "quest-description";
       description.textContent = quest.description;
 
-      copy.appendChild(category);
+      copy.appendChild(tags);
+      copy.appendChild(date);
       copy.appendChild(title);
-      copy.appendChild(duration);
+      copy.appendChild(meta);
       copy.appendChild(description);
       card.appendChild(copy);
       container.appendChild(card);
@@ -889,14 +959,39 @@ if (container) {
   });
 
   function questDateLabel(quest, schedule) {
-    if (schedule && schedule.dates) return schedule.dates.join(", ");
-    if (quest.startDate && quest.startDate === quest.endDate) return quest.startDate;
-    if (quest.startDate && quest.endDate) return quest.startDate + " to " + quest.endDate;
-    if (quest.startDate) return "From " + quest.startDate;
-    if (quest.endDate) return "Through " + quest.endDate;
-    if (quest.eventType === "Recurring" && schedule) return "Recurring. See opening hours.";
-    if (quest.eventType === "Anytime" && schedule) return "Ongoing. See opening hours.";
-    return "No confirmed dates listed.";
+    function formatDate(dateKey) {
+      return questDateFormatter.format(calendarDate(dateKey));
+    }
+
+    if (schedule && schedule.dates) return schedule.dates.map(formatDate).join(" · ");
+
+    let period = "";
+    if (quest.startDate && quest.startDate === quest.endDate) {
+      period = formatDate(quest.startDate);
+    } else if (quest.startDate && quest.endDate) {
+      period = questDateFormatter.formatRange(calendarDate(quest.startDate), calendarDate(quest.endDate));
+    } else if (quest.startDate) {
+      period = "From " + formatDate(quest.startDate);
+    } else if (quest.endDate) {
+      period = "Through " + formatDate(quest.endDate);
+    }
+
+    if (quest.eventType === "Limited") return period || "Check source";
+    if (schedule && schedule.weekdays) {
+      const days = schedule.weekdays.map(function (day) {
+        return weekdayLabels[day];
+      }).join(", ");
+      const cycle = quest.eventType === "Recurring" && schedule.weekdays.length === 1 ? "Every " + days : days;
+      return period ? cycle + " · " + period : cycle;
+    }
+    if (schedule && schedule.daily) return period || "Daily · Check hours";
+    return period || "Check source for opening days";
+  }
+
+  function questPriceLabel(quest, schedule) {
+    if (schedule && schedule.priceLabel) return schedule.priceLabel;
+    if (!Number.isFinite(quest.cost)) return "Check source";
+    return quest.cost === 0 ? "Free" : "$" + quest.cost;
   }
 
   function openQuestDetails(id, card) {
@@ -905,24 +1000,31 @@ if (container) {
     });
     if (!quest || dialog.open) return;
     const schedule = questSchedules[id];
-    const price = quest.cost === 0 ? "Free" : "$" + quest.cost;
-    let hours = quest.openingHours || "Check the source for hours.";
-    if (schedule && schedule.hours) hours = schedule.hours;
-    if (!schedule) hours += " · Opening days unconfirmed.";
+    let hours = (schedule && schedule.hours) || quest.openingHours || "Check source";
+    if (!schedule && !/check source/i.test(hours)) hours += " · Check source for opening days";
+    const location = [quest.location, quest.borough].filter(Boolean).join(" · ");
+    const company = [];
+    if (quest.solo) company.push("Solo");
+    if (quest.friends) company.push("With friends");
 
+    const boroughCode = boroughLabels[quest.borough] || "";
+    dialogBorough.hidden = !boroughCode;
+    dialogBorough.dataset.borough = boroughCode;
+    dialogBorough.title = quest.borough || "";
+    dialogBorough.textContent = boroughCode;
     dialogTitle.textContent = quest.title;
     dialogCategory.textContent = quest.category || "Category not listed";
     dialogCategory.dataset.category = quest.category || "";
-    dialogDescription.textContent = quest.description || "No description listed.";
+    dialogDescription.textContent = quest.description || "Check source";
     dialogDetails.textContent = "";
     const fields = [
-      ["Price", (schedule && schedule.priceLabel) || (Number.isFinite(quest.cost) ? price : "Price not listed.")],
-      ["Duration", Number.isFinite(quest.duration) ? quest.duration + " minutes" : "Duration not listed."],
-      ["Location", quest.location || "Location not listed."],
-      ["Borough", quest.borough || "Borough not confirmed."],
+      ["Price", questPriceLabel(quest, schedule)],
       ["Date", questDateLabel(quest, schedule)],
       ["Opening hours", hours],
-      ["Reservation", (schedule && schedule.rsvp) || quest.rsvp || "Check the source for reservation details."]
+      ["Duration", Number.isFinite(quest.duration) ? "About " + quest.duration + " minutes" : "Check source"],
+      ["Location", location || "Check source"],
+      ["Going with", company.join(" or ") || "Check source"],
+      ["Reservation", (schedule && schedule.rsvp) || quest.rsvp || "Check source"]
     ];
     fields.forEach(function (field) {
       const row = document.createElement("div");
@@ -938,9 +1040,15 @@ if (container) {
 
     const link = (schedule && schedule.link) || quest.eventLink;
     const source = (schedule && schedule.source) || quest.source;
-    dialogSource.textContent = link ? source || "Visit activity source" : "No source link listed.";
-    if (link) dialogSource.href = link;
-    else dialogSource.removeAttribute("href");
+    dialogSourceName.textContent = source || "Check source";
+    dialogSource.hidden = !link;
+    if (link) {
+      dialogSource.textContent = generalQuestSources.includes(link) ? "Check source ↗" : "Event website ↗";
+      dialogSource.href = link;
+    } else {
+      dialogSource.removeAttribute("href");
+      if (source) dialogSourceName.textContent += " · Check source";
+    }
 
     detailsTrigger = card;
     scrollBeforeDetails = window.scrollY;
@@ -971,4 +1079,41 @@ if (container) {
   });
 
   render();
+
+  // Share Explore's applied filters and details with the separate tarot view.
+  const surpriseRoom = document.getElementById("surprise-room");
+  if (surpriseRoom) {
+    initTarot(surpriseRoom, {
+      getTodayQuests: function () {
+        const today = newYorkDateKey();
+        const selectedDates = filterDateKeys(appliedFilters.when, today);
+        if (selectedDates.length && !selectedDates.includes(today)) {
+          return { conflict: true, eligible: [] };
+        }
+        const eligible = quests.filter(function (quest) {
+          return matchesFilters(quest, [today]);
+        });
+        return { conflict: false, eligible };
+      },
+      openQuestDetails,
+      questPriceLabel,
+      readFilters: function () {
+        return { searchText, maxDuration, freeOnly, underBudget, draftFilters, appliedFilters,
+          moreFiltersOpen: moreFilters.open };
+      },
+      restoreFilters: function (filters) {
+        if (!filters || !filters.draftFilters || !filters.appliedFilters ||
+            !Array.isArray(filters.draftFilters.categories) || !Array.isArray(filters.appliedFilters.categories)) return;
+        searchText = filters.searchText;
+        maxDuration = filters.maxDuration;
+        freeOnly = filters.freeOnly;
+        underBudget = filters.underBudget;
+        draftFilters = filters.draftFilters;
+        appliedFilters = filters.appliedFilters;
+        searchInput.value = searchText;
+        moreFilters.open = filters.moreFiltersOpen;
+        render();
+      }
+    });
+  }
 }
