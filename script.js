@@ -518,143 +518,331 @@ const quests = [
 
 ];
 
-// Remember which filters the user selected
-let selectedFilters = [];
-
-let searchText = "";
-
-const soloButton = document.getElementById("solo-filter");
-const freeButton = document.getElementById("free-filter");
-// Find the Quest card container. It exists on Explore, but not on the home page.
-const container = document.getElementById("quest-container");
-// Run filter interactions only on the Explore page.
-if (container) {
-// Find the count and the remaining filter buttons.
-const activityCount = document.getElementById("activity-count");
-const emptyMessage = document.getElementById("empty-message");
-const durationButtons = document.querySelectorAll("[data-duration]");
-const initialTime = new URLSearchParams(window.location.search).get("time");
-let maxDuration = null;
-
-// Start with free activities that fit the available time picked on the welcome page.
-durationButtons.forEach(function (button) {
-  if (button.dataset.duration === initialTime) {
-    maxDuration = Number(button.dataset.duration);
-    selectedFilters.push("free");
+// Opening days verified against venue schedules. A missing entry means the
+// activity's opening days are unknown, even if it has a listed date range.
+// Weekdays use 0 for Sunday through 6 for Saturday.
+const questSchedules = {
+  5: {
+    daily: true,
+    source: "Bryant Park",
+    link: "https://bryantpark.org/activities/holiday-shops",
+    hours: "Weekdays, 11 AM – 8 PM. Weekends, 10 AM – 8 PM. Holiday hours may vary."
+  },
+  6: {
+    daily: true,
+    closedDates: ["2026-11-26"],
+    source: "Grand Central Terminal",
+    link: "https://grandcentralterminal.com/event/2026-holiday-fair/",
+    hours: "Monday–Saturday, 10 AM – 7 PM. Sundays, 11 AM – 6 PM. See source for holiday hours."
+  },
+  13: {
+    weekdays: [5],
+    closedDates: ["2026-12-25"],
+    source: "Whitney Museum",
+    link: "https://whitney.org/visit/free-admission/free-friday-nights",
+    rsvp: "Free ticket required. Advance booking recommended."
+  },
+  14: {
+    weekdays: [5],
+    closedDates: ["2026-12-25", "2027-01-01"],
+    source: "The Morgan Library & Museum",
+    link: "https://www.themorgan.org/free-friday-evenings",
+    rsvp: "Free reservation required."
+  },
+  15: {
+    weekdays: [6],
+    source: "The Jewish Museum",
+    link: "https://thejewishmuseum.org/visit/",
+    hours: "Saturdays, 11 AM – 6 PM"
+  },
+  16: {
+    weekdays: [4],
+    closedDates: ["2026-11-26"],
+    source: "Museum of the Moving Image",
+    link: "https://movingimage.org/visit/",
+    hours: "Thursdays, 2 PM – 6 PM"
+  },
+  17: {
+    weekdays: [3],
+    source: "Museum of the City of New York",
+    link: "https://www.mcny.org/visit",
+    hours: "Wednesdays, 10 AM – 9 PM"
+  },
+  18: {
+    dates: ["2026-12-04", "2027-01-08"],
+    source: "Japan Society",
+    link: "https://japansociety.org/gallery/",
+    hours: "On the listed dates, 5 PM – 7 PM"
+  },
+  19: {
+    weekdays: [5],
+    closedDates: ["2026-12-25", "2027-01-01"],
+    source: "Poster House",
+    link: "https://www.posterhouse.org/hours-admission-location/",
+    hours: "Fridays, 10 AM – 9 PM"
+  },
+  20: {
+    weekdays: [2, 3, 4, 5],
+    closedDates: ["2026-12-25"],
+    source: "Brooklyn Botanic Garden",
+    link: "https://www.bbg.org/visit/hours",
+    hours: "Tuesday–Friday. Check the garden's seasonal hours.",
+    priceLabel: "Pay what you wish"
+  },
+  21: {
+    weekdays: [0, 1, 4, 5, 6],
+    closedDates: ["2026-11-26"],
+    closedMonthDays: ["12-25", "01-01"],
+    source: "MoMA PS1",
+    link: "https://www.momaps1.org/en/visit",
+    hours: "Thursday–Monday, noon – 6 PM. Saturdays open at 10 AM. See source for holiday closures."
+  },
+  22: {
+    daily: true,
+    closedMonthDays: ["12-25"],
+    source: "Smithsonian National Museum of the American Indian",
+    link: "https://americanindian.si.edu/visit/ny",
+    hours: "Daily, 10 AM – 5 PM. Closed December 25.",
+    rsvp: "No ticket required."
+  },
+  24: {
+    daily: true,
+    source: "Roosevelt Island Operating Corporation",
+    link: "https://www.rioc.ny.gov/community/transportation/tram",
+    hours: "Sunday–Thursday, 6 AM – 2 AM. Friday–Saturday, 6 AM – 3:30 AM. Check for service changes."
   }
-});
-const budgetButton = document.getElementById("budget-filter");
-const allButton = document.getElementById("all-filter");
-// Week 10: Read what the user types in the activity search box.
-const searchInput = document.getElementById("quest-search");
+};
 
-searchInput.addEventListener("input", function(event) {
-  searchText = event.target.value;
-render();
+const newYorkDateFormatter = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit"
 });
 
-soloButton.addEventListener("click", function() {
-  // Check if Solo is already selected.
-  if (selectedFilters.includes ("solo")){
-    // Remove Solo but keep other filters.
-  selectedFilters = selectedFilters.filter(function(item) {
-  return item !== "solo";
+function newYorkDateKey(now = new Date()) {
+  const parts = {};
+  newYorkDateFormatter.formatToParts(now).forEach(function (part) {
+    parts[part.type] = part.value;
   });
-  } else {
-    // Add Solo without removing other filters.
-    selectedFilters.push("solo");
+  return parts.year + "-" + parts.month + "-" + parts.day;
+}
+
+// Once we have the NYC date, UTC keeps calendar math independent of DST
+// and of the device's local time zone.
+function calendarDate(dateKey) {
+  return new Date(dateKey + "T00:00:00Z");
+}
+
+function dateKeyAfter(dateKey, days) {
+  const date = calendarDate(dateKey);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+function filterDateKeys(when, today = newYorkDateKey()) {
+  if (when === "today") return [today];
+  if (when === "tomorrow") return [dateKeyAfter(today, 1)];
+  if (when !== "weekend") return [];
+
+  const weekday = calendarDate(today).getUTCDay();
+  // On Sunday, only show the remaining day of the current weekend.
+  if (weekday === 0) return [today];
+  const saturday = dateKeyAfter(today, 6 - weekday);
+  return [saturday, dateKeyAfter(saturday, 1)];
+}
+
+function isQuestOpenOnDate(quest, dateKey) {
+  // A limited event needs both bounds, plus known opening days.
+  if (quest.eventType === "Limited" && (!quest.startDate || !quest.endDate)) return false;
+  if (quest.startDate && dateKey < quest.startDate) return false;
+  if (quest.endDate && dateKey > quest.endDate) return false;
+
+  const schedule = questSchedules[quest.id];
+  if (!schedule) return false;
+  if (schedule.closedDates && schedule.closedDates.includes(dateKey)) return false;
+  if (schedule.closedMonthDays && schedule.closedMonthDays.includes(dateKey.slice(5))) return false;
+  if (schedule.dates) return schedule.dates.includes(dateKey);
+  if (schedule.daily) return true;
+  return schedule.weekdays.includes(calendarDate(dateKey).getUTCDay());
+}
+
+// The results, count and chip states all go through render().
+const container = document.getElementById("quest-container");
+if (container) {
+  const activityCount = document.getElementById("activity-count");
+  const emptyMessage = document.getElementById("empty-message");
+  const searchInput = document.getElementById("quest-search");
+  const soloButton = document.getElementById("solo-filter");
+  const freeButton = document.getElementById("free-filter");
+  const budgetButton = document.getElementById("budget-filter");
+  const allButton = document.getElementById("all-filter");
+  const durationButtons = document.querySelectorAll("[data-duration]");
+  const moreFilters = document.getElementById("more-filters");
+  const moreChoices = moreFilters.querySelectorAll("[data-filter]");
+  const categoryButtons = moreFilters.querySelectorAll("[data-category-filter]");
+  const dialog = document.getElementById("quest-dialog");
+  const dialogCategory = document.getElementById("quest-dialog-category");
+  const dialogTitle = document.getElementById("quest-dialog-title");
+  const dialogDetails = document.getElementById("quest-details");
+  const dialogDescription = document.getElementById("quest-dialog-description");
+  const dialogSource = document.getElementById("quest-source-link");
+
+  let searchText = "";
+  let maxDuration = null;
+  let freeOnly = false;
+  let underBudget = false;
+  let draftFilters = emptyFilters();
+  let appliedFilters = emptyFilters();
+  let detailsTrigger = null;
+  let scrollBeforeDetails = 0;
+  let startedOnBackdrop = false;
+
+  function emptyFilters() {
+    return { when: "", borough: "", company: "", categories: [] };
   }
-     // Redraw the cards, count, and selected buttons from the new state.
-  render();
-  }); //End click event.
 
-
-  // Change the Free filter when clicked.
-  freeButton.addEventListener("click", function() {
-    // Check if Free is already selected.
-  if (selectedFilters.includes("free")) {
-    // Remove Free but keep other filters.
-    selectedFilters = selectedFilters.filter(function(item) {
-      return item !== "free";
+  // The welcome page starts with free activities within the chosen duration.
+  const initialTime = new URLSearchParams(window.location.search).get("time");
+  durationButtons.forEach(function (button) {
+    if (button.dataset.duration === initialTime) {
+      maxDuration = Number(initialTime);
+      freeOnly = true;
+    }
+    button.addEventListener("click", function () {
+      const duration = Number(button.dataset.duration);
+      maxDuration = maxDuration === duration ? null : duration;
+      render();
     });
-  } else {
-    // Add Free without removing other filters.
-    selectedFilters.push("free");
-  }
+  });
 
-  // Redraw the cards, count, and selected buttons from the new state.
-  render();
-});
-
-// Only one maximum duration can apply at a time.
-durationButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    const duration = Number(button.dataset.duration);
-    maxDuration = maxDuration === duration ? null : duration;
+  searchInput.addEventListener("input", function (event) {
+    searchText = event.target.value;
     render();
   });
-});
 
-// Toggle the under-$20 filter.
-budgetButton.addEventListener("click", function () {
-  if (selectedFilters.includes("budget")) {
-    selectedFilters = selectedFilters.filter(function (item) {
-      return item !== "budget";
+  soloButton.addEventListener("click", function () {
+    // Both Solo controls read the same company choice. Quick Solo applies it immediately.
+    draftFilters.company = draftFilters.company === "solo" ? "" : "solo";
+    appliedFilters.company = draftFilters.company;
+    render();
+  });
+  freeButton.addEventListener("click", function () {
+    freeOnly = !freeOnly;
+    render();
+  });
+  budgetButton.addEventListener("click", function () {
+    underBudget = !underBudget;
+    render();
+  });
+
+  moreChoices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      draftFilters[button.dataset.filter] = button.dataset.value;
+      render();
     });
-  } else {
-    selectedFilters.push("budget");
+  });
+  categoryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const category = button.dataset.categoryFilter;
+      if (draftFilters.categories.includes(category)) {
+        draftFilters.categories = draftFilters.categories.filter(function (selected) {
+          return selected !== category;
+        });
+      } else {
+        draftFilters.categories.push(category);
+      }
+      render();
+    });
+  });
+
+  document.getElementById("apply-filters").addEventListener("click", function () {
+    // Copy the selected categories so further edits wait for the next Apply.
+    appliedFilters = {
+      when: draftFilters.when,
+      borough: draftFilters.borough,
+      company: draftFilters.company,
+      categories: draftFilters.categories.slice()
+    };
+    moreFilters.open = false;
+    moreFilters.querySelector("summary").focus({ preventScroll: true });
+    render();
+  });
+
+  allButton.addEventListener("click", clearFilters);
+  document.getElementById("clear-filters").addEventListener("click", clearFilters);
+
+  function clearFilters() {
+    maxDuration = null;
+    freeOnly = false;
+    underBudget = false;
+    draftFilters = emptyFilters();
+    appliedFilters = emptyFilters();
+    render();
   }
-  render();
-});
 
-// Clear all filters.
-allButton.addEventListener("click", function () {
-  selectedFilters = [];
-  maxDuration = null;
-  render();
-});
+  function matchesSearch(quest) {
+    const text = (quest.title + " " + quest.description).toLowerCase();
+    return text.includes(searchText.toLowerCase());
+  }
 
-// Does this Quest's title or description contain the search text? Returns true or false.
-function matchesSearch(quest) {
-  const text = (quest.title + " " + quest.description).toLowerCase();
-  return text.includes(searchText.toLowerCase());
-}
-// render: draws Quest cards, the count, and selected buttons from selectedFilters.
-function render() {
-  // Clear the old cards so they are not added twice.
-  container.innerHTML = "";
-  let shown = 0;
+  function matchesFilters(quest, dates) {
+    if (!matchesSearch(quest)) return false;
+    if (maxDuration !== null && quest.duration > maxDuration) return false;
+    if (freeOnly && quest.cost !== 0) return false;
+    if (underBudget && quest.cost >= 20) return false;
+    if (appliedFilters.borough && quest.borough !== appliedFilters.borough) return false;
+    if (appliedFilters.company && quest[appliedFilters.company] !== true) return false;
+    if (appliedFilters.categories.length && !appliedFilters.categories.includes(quest.category)) return false;
+    if (dates.length && !dates.some(function (date) {
+      return isQuestOpenOnDate(quest, date);
+    })) return false;
+    return true;
+  }
 
-  // Go through the Assignment 6 Quest array.
-  quests.forEach(function (quest) {
-    let matches = true;
+  function selectChip(button, selected) {
+    button.classList.toggle("is-selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
 
-    // Check each selected filter against this Quest.
-    if (selectedFilters.includes("solo") && quest.solo === false) {
-      matches = false;
-    }
-    if (selectedFilters.includes("free") && quest.cost !== 0) {
-      matches = false;
-    }
-    if (maxDuration !== null && quest.duration > maxDuration) {
-      matches = false;
-    }
-    if (selectedFilters.includes("budget") && quest.cost >= 20) {
-      matches = false;
-    }
-    // Hide this Quest if it does not match the search text.
-    if (matchesSearch(quest) === false) {
-    matches = false;
-    }
-    // Build a card only when this Quest matches all selected filters.
-    if (matches === true) {
+  function renderFilterButtons() {
+    selectChip(soloButton, draftFilters.company === "solo");
+    selectChip(freeButton, freeOnly);
+    selectChip(budgetButton, underBudget);
+    durationButtons.forEach(function (button) {
+      selectChip(button, Number(button.dataset.duration) === maxDuration);
+    });
+    moreChoices.forEach(function (button) {
+      selectChip(button, draftFilters[button.dataset.filter] === button.dataset.value);
+    });
+    categoryButtons.forEach(function (button) {
+      selectChip(button, draftFilters.categories.includes(button.dataset.categoryFilter));
+    });
+    const hasMoreFilters = draftFilters.when || draftFilters.borough ||
+      draftFilters.company || draftFilters.categories.length || appliedFilters.when ||
+      appliedFilters.borough || appliedFilters.company || appliedFilters.categories.length;
+    selectChip(allButton, !freeOnly && !underBudget && maxDuration === null && !hasMoreFilters);
+  }
+
+  function render() {
+    container.innerHTML = "";
+    const dates = filterDateKeys(appliedFilters.when);
+    const visibleQuests = quests.filter(function (quest) {
+      return matchesFilters(quest, dates);
+    });
+
+    visibleQuests.forEach(function (quest) {
       const card = document.createElement("article");
       card.className = "quest-card";
+      card.dataset.questId = quest.id;
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-haspopup", "dialog");
+      card.setAttribute("aria-label", "View details for " + quest.title);
 
       const category = document.createElement("span");
       category.className = "category-sticker";
       category.textContent = quest.category;
-      // Give each category its own style.
       category.setAttribute("data-category", quest.category);
 
       const copy = document.createElement("div");
@@ -679,58 +867,108 @@ function render() {
       copy.appendChild(description);
       card.appendChild(copy);
       container.appendChild(card);
+    });
 
-      shown = shown + 1;
+    const shown = visibleQuests.length;
+    activityCount.textContent = shown + (shown === 1 ? " activity" : " activities");
+    emptyMessage.classList.toggle("is-hidden", shown !== 0);
+    renderFilterButtons();
+  }
+
+  // Listen on the card container so new cards still open the same dialog.
+  container.addEventListener("click", function (event) {
+    const card = event.target.closest("[data-quest-id]");
+    if (card) openQuestDetails(Number(card.dataset.questId), card);
+  });
+  container.addEventListener("keydown", function (event) {
+    const card = event.target.closest("[data-quest-id]");
+    if (card && (event.key === "Enter" || event.key === " ")) {
+      event.preventDefault();
+      openQuestDetails(Number(card.dataset.questId), card);
     }
   });
 
-  // Update the count from the cards added above.
-  activityCount.textContent = shown + (shown === 1 ? " activity" : " activities");
-
-  // Show a message when no Quest matches the selected filters.
-  if (shown === 0) {
-    emptyMessage.classList.remove("is-hidden");
-  } else {
-    emptyMessage.classList.add("is-hidden");
+  function questDateLabel(quest, schedule) {
+    if (schedule && schedule.dates) return schedule.dates.join(", ");
+    if (quest.startDate && quest.startDate === quest.endDate) return quest.startDate;
+    if (quest.startDate && quest.endDate) return quest.startDate + " to " + quest.endDate;
+    if (quest.startDate) return "From " + quest.startDate;
+    if (quest.endDate) return "Through " + quest.endDate;
+    if (quest.eventType === "Recurring" && schedule) return "Recurring. See opening hours.";
+    if (quest.eventType === "Anytime" && schedule) return "Ongoing. See opening hours.";
+    return "No confirmed dates listed.";
   }
 
-  // Update button styles from selectedFilters.
-  if (selectedFilters.includes("solo")) {
-    soloButton.classList.add("is-selected");
-  } else {
-    soloButton.classList.remove("is-selected");
+  function openQuestDetails(id, card) {
+    const quest = quests.find(function (item) {
+      return item.id === id;
+    });
+    if (!quest || dialog.open) return;
+    const schedule = questSchedules[id];
+    const price = quest.cost === 0 ? "Free" : "$" + quest.cost;
+    let hours = quest.openingHours || "Check the source for hours.";
+    if (schedule && schedule.hours) hours = schedule.hours;
+    if (!schedule) hours += " · Opening days unconfirmed.";
+
+    dialogTitle.textContent = quest.title;
+    dialogCategory.textContent = quest.category || "Category not listed";
+    dialogCategory.dataset.category = quest.category || "";
+    dialogDescription.textContent = quest.description || "No description listed.";
+    dialogDetails.textContent = "";
+    const fields = [
+      ["Price", (schedule && schedule.priceLabel) || (Number.isFinite(quest.cost) ? price : "Price not listed.")],
+      ["Duration", Number.isFinite(quest.duration) ? quest.duration + " minutes" : "Duration not listed."],
+      ["Location", quest.location || "Location not listed."],
+      ["Borough", quest.borough || "Borough not confirmed."],
+      ["Date", questDateLabel(quest, schedule)],
+      ["Opening hours", hours],
+      ["Reservation", (schedule && schedule.rsvp) || quest.rsvp || "Check the source for reservation details."]
+    ];
+    fields.forEach(function (field) {
+      const row = document.createElement("div");
+      const label = document.createElement("dt");
+      const value = document.createElement("dd");
+      label.textContent = field[0];
+      value.textContent = field[1];
+      if (field[0] === "Price" && field[1] === "Free") value.classList.add("is-free");
+      row.appendChild(label);
+      row.appendChild(value);
+      dialogDetails.appendChild(row);
+    });
+
+    const link = (schedule && schedule.link) || quest.eventLink;
+    const source = (schedule && schedule.source) || quest.source;
+    dialogSource.textContent = link ? source || "Visit activity source" : "No source link listed.";
+    if (link) dialogSource.href = link;
+    else dialogSource.removeAttribute("href");
+
+    detailsTrigger = card;
+    scrollBeforeDetails = window.scrollY;
+    dialog.showModal();
+    dialog.scrollTop = 0;
   }
 
-  if (selectedFilters.includes("free")) {
-    freeButton.classList.add("is-selected");
-  } else {
-    freeButton.classList.remove("is-selected");
+  function isBackdrop(event) {
+    const bounds = dialog.getBoundingClientRect();
+    return event.target === dialog && (event.clientX < bounds.left ||
+      event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom);
   }
 
-  durationButtons.forEach(function (button) {
-    const isSelected = Number(button.dataset.duration) === maxDuration;
-    button.classList.toggle("is-selected", isSelected);
-    button.setAttribute("aria-pressed", String(isSelected));
+  dialog.addEventListener("pointerdown", function (event) {
+    startedOnBackdrop = isBackdrop(event);
+  });
+  dialog.addEventListener("click", function (event) {
+    if (startedOnBackdrop && isBackdrop(event)) dialog.close();
+    startedOnBackdrop = false;
+  });
+  dialog.addEventListener("close", function () {
+    if (detailsTrigger && detailsTrigger.isConnected) detailsTrigger.focus({ preventScroll: true });
+    if (window.scrollY !== scrollBeforeDetails) {
+      window.scrollTo({ top: scrollBeforeDetails, behavior: "instant" });
+    }
+    detailsTrigger = null;
+    startedOnBackdrop = false;
   });
 
-  if (selectedFilters.includes("budget")) {
-    budgetButton.classList.add("is-selected");
-  } else {
-    budgetButton.classList.remove("is-selected");
-  }
-
-  soloButton.setAttribute("aria-pressed", String(selectedFilters.includes("solo")));
-  freeButton.setAttribute("aria-pressed", String(selectedFilters.includes("free")));
-  budgetButton.setAttribute("aria-pressed", String(selectedFilters.includes("budget")));
-  if (selectedFilters.length === 0 && maxDuration === null) {
-    allButton.classList.add("is-selected");
-  } else {
-    allButton.classList.remove("is-selected");
-  }
+  render();
 }
-  
-
-
-// Draw the starting page from selectedFilters.
-render();
-} // End Explore-only code.
