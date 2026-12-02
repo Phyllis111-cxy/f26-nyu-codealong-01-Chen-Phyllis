@@ -170,6 +170,36 @@ button:hover{
   background:var(--brand-yellow);
   border-color:#b97a00;
   font-weight:700}
+.more-filters{
+  margin-top:12px;
+  border-top:1px solid var(--soft-border)}
+.more-filters summary{
+  width:fit-content;
+  min-height:44px;
+  padding:13px 4px;
+  cursor:pointer;
+  font-size:14px;
+  font-weight:700}
+.more-filters summary:focus-visible{
+  outline:3px solid #b46f00;
+  outline-offset:3px}
+.more-filters fieldset{
+  min-width:0;
+  margin:0 0 14px;
+  padding:0;
+  border:0}
+.more-filters legend{
+  padding:0;
+  margin-bottom:6px;
+  font-size:13px;
+  font-weight:700}
+.date-filter-note{
+  margin:6px 0 0;
+  font-size:12px;
+  line-height:1.4}
+.apply-filters{
+  background:var(--brand-yellow);
+  font-weight:700}
 .filter-footer{
   display:flex;
   align-items:center;
@@ -307,22 +337,6 @@ button:hover{
   height:100%;
   object-fit:cover;
   display:block}
-.category-sticker{
-  position:absolute;
-  top:10px;
-  left:-4px;
-  background:#f3d1ac;
-  color:#3b2d21;
-  font-size:9px;
-  letter-spacing:.9px;
-  padding:6px 10px;
-  transform:rotate(-8deg);
-  font-weight:700;
-  text-transform:uppercase;
-  box-shadow:1px 2px 3px #0001}
-.quest-card:nth-child(2n) .category-sticker{
-  background:#ede3c5;
-  transform:rotate(5deg)}
 .heart-button{
   position:absolute;
   top:7px;
@@ -352,6 +366,9 @@ button:hover{
   margin:0;
   line-height:1.35}
 .quest-open{
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
   display:block;
   width:100%;
   text-align:left;
@@ -359,6 +376,8 @@ button:hover{
   background:none;
   padding:0;
   color:inherit}
+.quest-open:focus-visible{
+  outline-offset:-4px}
 .empty-state{
   padding:24px;
   text-align:center}
@@ -420,11 +439,17 @@ button:hover{
 .quest-dialog{
   width:min(90vw,430px);
   max-height:80vh;
+  max-height:calc(100dvh - 2 * var(--edge));
+  overflow:auto;
+  overscroll-behavior:contain;
+  color:var(--ink);
   border:1px solid #b5a58f;
   border-radius:20px;
-  background:#fcfaf5;
-  padding:26px;
+  background:var(--card-bg);
+  padding:clamp(16px,5vw,26px);
   box-shadow:0 20px 65px #0004}
+html:has(.quest-dialog[open]){
+  overflow:hidden}
 .quest-dialog::backdrop{
   background:#14100c80;
   backdrop-filter:blur(2px)}
@@ -437,9 +462,35 @@ button:hover{
   line-height:1.5}
 .dialog-close{
   float:right;
-  border:0;
-  background:none;
-  font-size:27px}
+  margin:0 0 4px 10px;
+  padding:0;
+  border:1px solid var(--soft-border);
+  border-radius:50%;
+  background:var(--brand-yellow);
+  color:var(--ink);
+  font-size:24px}
+.quest-details{
+  clear:both;
+  margin:16px 0;
+  font-size:14px;
+  line-height:1.4}
+.quest-details > div{
+  display:grid;
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  gap:8px;
+  border-top:1px solid var(--soft-border);
+  padding:8px 0}
+.quest-details dt{
+  font-weight:700}
+.quest-details dd{
+  margin:0;
+  overflow-wrap:anywhere}
+.quest-source{
+  margin-bottom:0;
+  font-size:14px}
+.quest-source a{
+  color:#77500d;
+  text-underline-offset:3px}
 .dialog-action{
   background:#ffc83d;
   border:1px solid #1a1a1a;
@@ -572,7 +623,6 @@ span.time-chip{display:inline-flex;align-items:center;justify-content:center}
 .quest-description{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}
 
 /* Text-only cards and inactive future navigation. */
-.quest-text .category-sticker{position:static;display:inline-block;transform:none;margin:0 0 12px;font-size:9px}
 .quest-text{padding:18px 14px}
 [aria-disabled="true"],.calendar-day,.month-controls>span,.arrow-disc{cursor:default}
 .activity-count{font-size:12px;color:var(--muted)}
@@ -603,4 +653,182 @@ span.time-chip{display:inline-flex;align-items:center;justify-content:center}
 .nav-link small {
   font-size: 10px;
   line-height: 1.1;
+}
+/* Activity category labels */
+
+.quest-card .category-sticker, .quest-dialog .category-sticker, .quest-borough {
+    position: static;
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 9px;
+    border-radius: 8px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.3;
+
+    background-color: #FFD34D;
+    color: #171717;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* Colors for different activity categories */
+
+.category-sticker[data-category="Pop-ups"] {
+    background-color: #FFD34D;
+}
+
+.category-sticker[data-category="Freebies"] {
+    background-color: #F6C6D7;
+}
+
+.category-sticker[data-category="Art & Culture"] {
+    background-color: #DDD4F1;
+}
+
+.category-sticker[data-category="Music & Shows"] {
+    background-color: #CDDEF3;
+}
+
+.category-sticker[data-category="Markets & Festivals"] {
+    background-color: #F6D2BA;
+}
+
+.category-sticker[data-category="Workshops"] {
+    background-color: #F3E4AE;
+}
+
+.category-sticker[data-category="Wellness & Outdoor"] {
+    background-color: #D4E3C8;
+}
+
+.category-sticker[data-category="Hidden Gems"] {
+    background-color: #DDD8CD;
+}
+
+.quest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.quest-borough {
+    background-color: #eae4d8;
+}
+
+.quest-date {
+    font-size: 11px;
+    line-height: 1.3;
+    margin: 0;
+}
+
+.quest-card .quest-price.is-free,
+.quest-details .is-free {
+    color: #1c5a38;
+    font-weight: 700;
+}
+
+/* Masonry activity card layout */
+
+.quest-grid {
+    display: block;
+    column-count: 2;
+    column-gap: 12px;
+}
+
+.quest-card {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    break-inside: avoid;
+    margin-bottom: 12px;
+
+    position: relative;
+    padding: 10px;
+    border-radius: 16px;
+}
+
+/* Activity title */
+
+.quest-card .quest-title {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    margin: 10px 0 6px;
+}
+
+/* Duration and price */
+
+.quest-card .quest-meta {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Activity description */
+
+.quest-card .quest-description {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+/* Desktop layout */
+
+@media (min-width: 700px) {
+
+    .quest-grid {
+        column-count: 3;
+        column-gap: 16px;
+    }
+
+    .quest-card {
+        margin-bottom: 16px;
+    }
+
+    .quest-card .quest-title {
+        font-size: 26px;
+    }
+
+    .quest-card .quest-meta {
+        font-size: 13px;
+    }
+
+    .quest-card .quest-description {
+        font-size: 14px;
+    }
+}
+/* Refine activity card spacing */
+
+.quest-card .quest-text {
+    padding: 0;
+    margin: 0;
+}
+
+.quest-card .quest-title {
+    font-size: 19px;
+    line-height: 1.15;
+    margin: 8px 0 4px;
+}
+
+.quest-card .quest-meta {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.quest-card .quest-description {
+    font-size: 13px;
+    line-height: 1.45;
+    margin: 6px 0 0;
 }
