@@ -668,5 +668,9 @@ function initTarot(room, exploreActions) {
     if (recommendation) exploreActions.openQuestDetails(recommendation.quest.id, details);
   });
 
+  document.getElementById("tarot-add-calendar").addEventListener("click", function (event) {
+    if (recommendation) exploreActions.openPlanDialog(recommendation.quest, null, event.currentTarget);
+  });
+
   if (window.location.hash === surpriseHash) openSurprise(true);
 }

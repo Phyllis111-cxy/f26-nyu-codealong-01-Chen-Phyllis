@@ -8,6 +8,7 @@ const quests = [
   {
     "id": 1,
     "title": "UGG Holiday Card Station",
+    "shortName": "UGG Pop-up",
     "duration": 30,
     "category": "Pop-ups",
     "solo": true,
@@ -29,6 +30,7 @@ const quests = [
   {
     "id": 2,
     "title": "Wells Fargo Holiday Carousel",
+    "shortName": "Holiday Carousel",
     "duration": 30,
     "category": "Pop-ups",
     "solo": true,
@@ -50,6 +52,7 @@ const quests = [
   {
     "id": 3,
     "title": "Melixir x TESO Life Holiday Pop-up",
+    "shortName": "Melixir Pop-up",
     "duration": 30,
     "category": "Pop-ups",
     "solo": true,
@@ -71,6 +74,7 @@ const quests = [
   {
     "id": 4,
     "title": "Union Square Holiday Market",
+    "shortName": "Union Square",
     "duration": 60,
     "category": "Markets & Festivals",
     "solo": true,
@@ -92,6 +96,7 @@ const quests = [
   {
     "id": 5,
     "title": "Bryant Park Holiday Shops",
+    "shortName": "Bryant Park",
     "duration": 60,
     "category": "Markets & Festivals",
     "solo": true,
@@ -113,6 +118,7 @@ const quests = [
   {
     "id": 6,
     "title": "Grand Central Holiday Fair",
+    "shortName": "GCT Fair",
     "duration": 45,
     "category": "Markets & Festivals",
     "solo": true,
@@ -134,6 +140,7 @@ const quests = [
   {
     "id": 7,
     "title": "Columbus Circle Holiday Market",
+    "shortName": "Columbus Circle",
     "duration": 60,
     "category": "Markets & Festivals",
     "solo": true,
@@ -155,6 +162,7 @@ const quests = [
   {
     "id": 8,
     "title": "Herald Holiday Fair",
+    "shortName": "Herald Square",
     "duration": 45,
     "category": "Markets & Festivals",
     "solo": true,
@@ -176,6 +184,7 @@ const quests = [
   {
     "id": 9,
     "title": "Shine Bright at Hudson Yards",
+    "shortName": "Hudson Yards",
     "duration": 30,
     "category": "Art & Culture",
     "solo": true,
@@ -197,6 +206,7 @@ const quests = [
   {
     "id": 10,
     "title": "Welcome to Chinatown Holiday Market",
+    "shortName": "Chinatown Market",
     "duration": 60,
     "category": "Markets & Festivals",
     "solo": true,
@@ -218,6 +228,7 @@ const quests = [
   {
     "id": 11,
     "title": "FAD Holiday Pop-up at DUMBO",
+    "shortName": "DUMBO Market",
     "duration": 60,
     "category": "Markets & Festivals",
     "solo": true,
@@ -239,6 +250,7 @@ const quests = [
   {
     "id": 12,
     "title": "Holidays at Bella Abzug Park",
+    "shortName": "Bella Abzug",
     "duration": 30,
     "category": "Markets & Festivals",
     "solo": true,
@@ -263,6 +275,7 @@ const quests = [
   {
     "id": 13,
     "title": "Whitney Free Friday Nights",
+    "shortName": "Whitney",
     "duration": 120,
     "category": "Art & Culture",
     "solo": true,
@@ -284,6 +297,7 @@ const quests = [
   {
     "id": 14,
     "title": "Morgan Library Free Fridays",
+    "shortName": "Morgan Library",
     "duration": 60,
     "category": "Art & Culture",
     "solo": true,
@@ -305,6 +319,7 @@ const quests = [
   {
     "id": 15,
     "title": "Jewish Museum Free Saturdays",
+    "shortName": "Jewish Museum",
     "duration": 90,
     "category": "Art & Culture",
     "solo": true,
@@ -326,6 +341,7 @@ const quests = [
   {
     "id": 16,
     "title": "Museum of the Moving Image Free Thursdays",
+    "shortName": "Moving Image",
     "duration": 120,
     "category": "Art & Culture",
     "solo": true,
@@ -347,6 +363,7 @@ const quests = [
   {
     "id": 17,
     "title": "Museum of the City of New York Free Wednesdays",
+    "shortName": "NYC Museum",
     "duration": 90,
     "category": "Art & Culture",
     "solo": true,
@@ -368,6 +385,7 @@ const quests = [
   {
     "id": 18,
     "title": "Japan Society Free First Friday",
+    "shortName": "Japan Society",
     "duration": 60,
     "category": "Art & Culture",
     "solo": true,
@@ -389,6 +407,7 @@ const quests = [
   {
     "id": 19,
     "title": "Poster House Free Fridays",
+    "shortName": "Poster House",
     "duration": 60,
     "category": "Art & Culture",
     "solo": true,
@@ -410,6 +429,7 @@ const quests = [
   {
     "id": 20,
     "title": "Brooklyn Botanic Garden Winter Weekdays",
+    "shortName": "Brooklyn Botanic",
     "duration": 120,
     "category": "Wellness & Outdoor",
     "solo": true,
@@ -434,6 +454,7 @@ const quests = [
   {
     "id": 21,
     "title": "MoMA PS1 Contemporary Art",
+    "shortName": "MoMA PS1",
     "duration": 120,
     "category": "Art & Culture",
     "solo": true,
@@ -455,6 +476,7 @@ const quests = [
   {
     "id": 22,
     "title": "National Museum of the American Indian",
+    "shortName": "NMAI",
     "duration": 60,
     "category": "Art & Culture",
     "solo": true,
@@ -476,6 +498,7 @@ const quests = [
   {
     "id": 23,
     "title": "Museum of Chinese in America",
+    "shortName": "MOCA",
     "duration": 60,
     "category": "Art & Culture",
     "solo": true,
@@ -497,6 +520,7 @@ const quests = [
   {
     "id": 24,
     "title": "Roosevelt Island Tram",
+    "shortName": "Roosevelt Tram",
     "duration": 60,
     "category": "Hidden Gems",
     "solo": true,
@@ -710,6 +734,150 @@ function isQuestOpenOnDate(quest, dateKey) {
   return schedule.weekdays.includes(calendarDate(dateKey).getUTCDay());
 }
 
+function questDateLabel(quest, schedule) {
+  function formatDate(dateKey) {
+    return questDateFormatter.format(calendarDate(dateKey));
+  }
+
+  if (schedule && schedule.dates) return schedule.dates.map(formatDate).join(" · ");
+
+  let period = "";
+  if (quest.startDate && quest.startDate === quest.endDate) {
+    period = formatDate(quest.startDate);
+  } else if (quest.startDate && quest.endDate) {
+    period = questDateFormatter.formatRange(calendarDate(quest.startDate), calendarDate(quest.endDate));
+  } else if (quest.startDate) {
+    period = "From " + formatDate(quest.startDate);
+  } else if (quest.endDate) {
+    period = "Through " + formatDate(quest.endDate);
+  }
+
+  if (quest.eventType === "Limited") return period || "Check source";
+  if (schedule && schedule.weekdays) {
+    const days = schedule.weekdays.map(function (day) {
+      return weekdayLabels[day];
+    }).join(", ");
+    const cycle = quest.eventType === "Recurring" && schedule.weekdays.length === 1 ? "Every " + days : days;
+    return period ? cycle + " · " + period : cycle;
+  }
+  if (schedule && schedule.daily) return period || "Daily · Check hours";
+  return period || "Check source for opening days";
+}
+
+function questPriceLabel(quest, schedule) {
+  if (schedule && schedule.priceLabel) return schedule.priceLabel;
+  if (!Number.isFinite(quest.cost)) return "Check source";
+  return quest.cost === 0 ? "Free" : "$" + quest.cost;
+}
+
+function initQuestDetails() {
+  const dialog = document.getElementById("quest-dialog");
+  if (!dialog) return null;
+  const dialogBorough = document.getElementById("quest-dialog-borough");
+  const dialogCategory = document.getElementById("quest-dialog-category");
+  const dialogTitle = document.getElementById("quest-dialog-title");
+  const dialogDetails = document.getElementById("quest-details");
+  const dialogDescription = document.getElementById("quest-dialog-description");
+  const dialogSourceName = document.getElementById("quest-source-name");
+  const dialogSource = document.getElementById("quest-source-link");
+  let detailsTrigger = null;
+  let scrollBeforeDetails = 0;
+  let startedOnBackdrop = false;
+  let currentQuest = null;
+  document.getElementById("quest-add-calendar").addEventListener("click", function (event) {
+    if (currentQuest) openPlanDialog(currentQuest, null, event.currentTarget);
+  });
+
+  function openQuestDetails(id, card) {
+    const quest = quests.find(function (item) {
+      return item.id === id;
+    });
+    if (!quest || dialog.open) return;
+    const schedule = questSchedules[id];
+    currentQuest = quest;
+    let hours = (schedule && schedule.hours) || quest.openingHours || "Check source";
+    if (!schedule && !/check source/i.test(hours)) hours += " · Check source for opening days";
+    const location = [quest.location, quest.borough].filter(Boolean).join(" · ");
+    const company = [];
+    if (quest.solo) company.push("Solo");
+    if (quest.friends) company.push("With friends");
+
+    const boroughCode = boroughLabels[quest.borough] || "";
+    dialogBorough.hidden = !boroughCode;
+    dialogBorough.dataset.borough = boroughCode;
+    dialogBorough.title = quest.borough || "";
+    dialogBorough.textContent = boroughCode;
+    dialogTitle.textContent = quest.title;
+    dialogCategory.textContent = quest.category || "Category not listed";
+    dialogCategory.dataset.category = quest.category || "";
+    dialogDescription.textContent = quest.description || "Check source";
+    dialogDetails.textContent = "";
+    const fields = [
+      ["Price", questPriceLabel(quest, schedule)],
+      ["Date", questDateLabel(quest, schedule)],
+      ["Opening hours", hours],
+      ["Duration", Number.isFinite(quest.duration) ? "About " + quest.duration + " minutes" : "Check source"],
+      ["Location", location || "Check source"],
+      ["Going with", company.join(" or ") || "Check source"],
+      ["Reservation", (schedule && schedule.rsvp) || quest.rsvp || "Check source"]
+    ];
+    fields.forEach(function (field) {
+      const row = document.createElement("div");
+      const label = document.createElement("dt");
+      const value = document.createElement("dd");
+      label.textContent = field[0];
+      value.textContent = field[1];
+      if (field[0] === "Price" && field[1] === "Free") value.classList.add("is-free");
+      row.appendChild(label);
+      row.appendChild(value);
+      dialogDetails.appendChild(row);
+    });
+
+    const link = (schedule && schedule.link) || quest.eventLink;
+    const source = (schedule && schedule.source) || quest.source;
+    dialogSourceName.textContent = source || "Check source";
+    dialogSource.hidden = !link;
+    if (link) {
+      dialogSource.textContent = generalQuestSources.includes(link) ? "Check source ↗" : "Event website ↗";
+      dialogSource.href = link;
+    } else {
+      dialogSource.removeAttribute("href");
+      if (source) dialogSourceName.textContent += " · Check source";
+    }
+
+    detailsTrigger = card;
+    scrollBeforeDetails = window.scrollY;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  function isBackdrop(event) {
+    const bounds = dialog.getBoundingClientRect();
+    return event.target === dialog && (event.clientX < bounds.left ||
+      event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom);
+  }
+
+  dialog.addEventListener("pointerdown", function (event) {
+    startedOnBackdrop = isBackdrop(event);
+  });
+  dialog.addEventListener("click", function (event) {
+    if (startedOnBackdrop && isBackdrop(event)) dialog.close();
+    startedOnBackdrop = false;
+  });
+  dialog.addEventListener("close", function () {
+    if (detailsTrigger && detailsTrigger.isConnected) detailsTrigger.focus({ preventScroll: true });
+    if (window.scrollY !== scrollBeforeDetails) {
+      window.scrollTo({ top: scrollBeforeDetails, behavior: "instant" });
+    }
+    detailsTrigger = null;
+    startedOnBackdrop = false;
+  });
+
+  return openQuestDetails;
+}
+
+const openQuestDetails = initQuestDetails();
+
 // The results, count and chip states all go through render().
 const container = document.getElementById("quest-container");
 if (container) {
@@ -724,14 +892,7 @@ if (container) {
   const moreFilters = document.getElementById("more-filters");
   const moreChoices = moreFilters.querySelectorAll("[data-filter]");
   const categoryButtons = moreFilters.querySelectorAll("[data-category-filter]");
-  const dialog = document.getElementById("quest-dialog");
-  const dialogBorough = document.getElementById("quest-dialog-borough");
-  const dialogCategory = document.getElementById("quest-dialog-category");
-  const dialogTitle = document.getElementById("quest-dialog-title");
-  const dialogDetails = document.getElementById("quest-details");
-  const dialogDescription = document.getElementById("quest-dialog-description");
-  const dialogSourceName = document.getElementById("quest-source-name");
-  const dialogSource = document.getElementById("quest-source-link");
+
 
   let searchText = "";
   let maxDuration = null;
@@ -739,9 +900,7 @@ if (container) {
   let underBudget = false;
   let draftFilters = emptyFilters();
   let appliedFilters = emptyFilters();
-  let detailsTrigger = null;
-  let scrollBeforeDetails = 0;
-  let startedOnBackdrop = false;
+
 
   function emptyFilters() {
     return { when: "", borough: "", company: "", categories: [] };
@@ -958,127 +1117,48 @@ if (container) {
     }
   });
 
-  function questDateLabel(quest, schedule) {
-    function formatDate(dateKey) {
-      return questDateFormatter.format(calendarDate(dateKey));
-    }
 
-    if (schedule && schedule.dates) return schedule.dates.map(formatDate).join(" · ");
-
-    let period = "";
-    if (quest.startDate && quest.startDate === quest.endDate) {
-      period = formatDate(quest.startDate);
-    } else if (quest.startDate && quest.endDate) {
-      period = questDateFormatter.formatRange(calendarDate(quest.startDate), calendarDate(quest.endDate));
-    } else if (quest.startDate) {
-      period = "From " + formatDate(quest.startDate);
-    } else if (quest.endDate) {
-      period = "Through " + formatDate(quest.endDate);
-    }
-
-    if (quest.eventType === "Limited") return period || "Check source";
-    if (schedule && schedule.weekdays) {
-      const days = schedule.weekdays.map(function (day) {
-        return weekdayLabels[day];
-      }).join(", ");
-      const cycle = quest.eventType === "Recurring" && schedule.weekdays.length === 1 ? "Every " + days : days;
-      return period ? cycle + " · " + period : cycle;
-    }
-    if (schedule && schedule.daily) return period || "Daily · Check hours";
-    return period || "Check source for opening days";
+  function readExploreFilters() {
+    return { searchText, maxDuration, freeOnly, underBudget, draftFilters, appliedFilters,
+      moreFiltersOpen: moreFilters.open };
   }
 
-  function questPriceLabel(quest, schedule) {
-    if (schedule && schedule.priceLabel) return schedule.priceLabel;
-    if (!Number.isFinite(quest.cost)) return "Check source";
-    return quest.cost === 0 ? "Free" : "$" + quest.cost;
+  function restoreExploreFilters(filters) {
+    if (!filters || !filters.draftFilters || !filters.appliedFilters ||
+        !Array.isArray(filters.draftFilters.categories) || !Array.isArray(filters.appliedFilters.categories)) return;
+    searchText = filters.searchText;
+    maxDuration = filters.maxDuration;
+    freeOnly = filters.freeOnly;
+    underBudget = filters.underBudget;
+    draftFilters = filters.draftFilters;
+    appliedFilters = filters.appliedFilters;
+    searchInput.value = searchText;
+    moreFilters.open = filters.moreFiltersOpen;
+    render();
   }
 
-  function openQuestDetails(id, card) {
-    const quest = quests.find(function (item) {
-      return item.id === id;
-    });
-    if (!quest || dialog.open) return;
-    const schedule = questSchedules[id];
-    let hours = (schedule && schedule.hours) || quest.openingHours || "Check source";
-    if (!schedule && !/check source/i.test(hours)) hours += " · Check source for opening days";
-    const location = [quest.location, quest.borough].filter(Boolean).join(" · ");
-    const company = [];
-    if (quest.solo) company.push("Solo");
-    if (quest.friends) company.push("With friends");
-
-    const boroughCode = boroughLabels[quest.borough] || "";
-    dialogBorough.hidden = !boroughCode;
-    dialogBorough.dataset.borough = boroughCode;
-    dialogBorough.title = quest.borough || "";
-    dialogBorough.textContent = boroughCode;
-    dialogTitle.textContent = quest.title;
-    dialogCategory.textContent = quest.category || "Category not listed";
-    dialogCategory.dataset.category = quest.category || "";
-    dialogDescription.textContent = quest.description || "Check source";
-    dialogDetails.textContent = "";
-    const fields = [
-      ["Price", questPriceLabel(quest, schedule)],
-      ["Date", questDateLabel(quest, schedule)],
-      ["Opening hours", hours],
-      ["Duration", Number.isFinite(quest.duration) ? "About " + quest.duration + " minutes" : "Check source"],
-      ["Location", location || "Check source"],
-      ["Going with", company.join(" or ") || "Check source"],
-      ["Reservation", (schedule && schedule.rsvp) || quest.rsvp || "Check source"]
-    ];
-    fields.forEach(function (field) {
-      const row = document.createElement("div");
-      const label = document.createElement("dt");
-      const value = document.createElement("dd");
-      label.textContent = field[0];
-      value.textContent = field[1];
-      if (field[0] === "Price" && field[1] === "Free") value.classList.add("is-free");
-      row.appendChild(label);
-      row.appendChild(value);
-      dialogDetails.appendChild(row);
-    });
-
-    const link = (schedule && schedule.link) || quest.eventLink;
-    const source = (schedule && schedule.source) || quest.source;
-    dialogSourceName.textContent = source || "Check source";
-    dialogSource.hidden = !link;
-    if (link) {
-      dialogSource.textContent = generalQuestSources.includes(link) ? "Check source ↗" : "Event website ↗";
-      dialogSource.href = link;
-    } else {
-      dialogSource.removeAttribute("href");
-      if (source) dialogSourceName.textContent += " · Check source";
-    }
-
-    detailsTrigger = card;
-    scrollBeforeDetails = window.scrollY;
-    dialog.showModal();
-    dialog.scrollTop = 0;
-  }
-
-  function isBackdrop(event) {
-    const bounds = dialog.getBoundingClientRect();
-    return event.target === dialog && (event.clientX < bounds.left ||
-      event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom);
-  }
-
-  dialog.addEventListener("pointerdown", function (event) {
-    startedOnBackdrop = isBackdrop(event);
+  const returnKey = "nyc-side-quest-calendar-return";
+  document.addEventListener("calendar:visit", function () {
+    try {
+      sessionStorage.setItem(returnKey, JSON.stringify({ url: location.href, filters: readExploreFilters() }));
+    } catch { /* The visit still works when browser storage is blocked. */ }
   });
-  dialog.addEventListener("click", function (event) {
-    if (startedOnBackdrop && isBackdrop(event)) dialog.close();
-    startedOnBackdrop = false;
-  });
-  dialog.addEventListener("close", function () {
-    if (detailsTrigger && detailsTrigger.isConnected) detailsTrigger.focus({ preventScroll: true });
-    if (window.scrollY !== scrollBeforeDetails) {
-      window.scrollTo({ top: scrollBeforeDetails, behavior: "instant" });
-    }
-    detailsTrigger = null;
-    startedOnBackdrop = false;
-  });
+
+  function consumeCalendarReturn(restore) {
+    try {
+      const previous = JSON.parse(sessionStorage.getItem(returnKey));
+      if (previous && previous.url === location.href) {
+        sessionStorage.removeItem(returnKey);
+        if (restore) restoreExploreFilters(previous.filters);
+      }
+    } catch { /* A missing or unreadable snapshot leaves Explore at its defaults. */ }
+  }
 
   render();
+  consumeCalendarReturn(true);
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) consumeCalendarReturn(false);
+  });
 
   // Share Explore's applied filters and details with the separate tarot view.
   const surpriseRoom = document.getElementById("surprise-room");
@@ -1097,22 +1177,10 @@ if (container) {
       },
       openQuestDetails,
       questPriceLabel,
-      readFilters: function () {
-        return { searchText, maxDuration, freeOnly, underBudget, draftFilters, appliedFilters,
-          moreFiltersOpen: moreFilters.open };
-      },
-      restoreFilters: function (filters) {
-        if (!filters || !filters.draftFilters || !filters.appliedFilters ||
-            !Array.isArray(filters.draftFilters.categories) || !Array.isArray(filters.appliedFilters.categories)) return;
-        searchText = filters.searchText;
-        maxDuration = filters.maxDuration;
-        freeOnly = filters.freeOnly;
-        underBudget = filters.underBudget;
-        draftFilters = filters.draftFilters;
-        appliedFilters = filters.appliedFilters;
-        searchInput.value = searchText;
-        moreFilters.open = filters.moreFiltersOpen;
-        render();
+      readFilters: readExploreFilters,
+      restoreFilters: restoreExploreFilters,
+      openPlanDialog: function (quest, plan, trigger) {
+        openPlanDialog(quest, plan, trigger);
       }
     });
   }

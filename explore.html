@@ -8,8 +8,10 @@
   <title>Explore | NYC Side Quest</title>
   <link rel="stylesheet" href="explore.css">
   <link rel="stylesheet" href="surprise.css">
+  <link rel="stylesheet" href="calendar.css">
   <script src="tarot.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="calendar.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to activities</a>
@@ -153,6 +155,7 @@
             <p id="tarot-why"></p>
             <p class="tarot-note">Based on the published schedule. Check the source for changes and reservations.</p>
             <button class="tarot-action" id="tarot-details" type="button">Explore this quest</button>
+            <button class="tarot-action" id="tarot-add-calendar" type="button">Add to Calendar</button>
           </article>
           <div class="tarot-quest" id="tarot-no-match" hidden>
             <h2>No quest match today</h2>
@@ -180,14 +183,13 @@
       <a id="quest-source-link" target="_blank" rel="noopener noreferrer" aria-describedby="quest-source-note" hidden></a>
       <span class="sr-only" id="quest-source-note">Opens in a new tab</span>
     </p>
-    <button type="button" class="dialog-action" aria-describedby="quest-calendar-status" disabled>
+    <button type="button" class="dialog-action" id="quest-add-calendar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="5" width="18" height="16" rx="2"/>
         <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>
       </svg>
       Add to Calendar
     </button>
-    <p id="quest-calendar-status">Coming soon · Date selection and Calendar sync</p>
   </dialog>
   <nav class="bottom-bar" aria-label="Main navigation"><div class="bottom-nav">
     <a href="calendar.html" data-route="calendar" class="nav-link"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 18h3M14 14h3"/></svg><span>Calendar</span></a>
