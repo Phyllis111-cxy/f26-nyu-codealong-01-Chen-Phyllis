@@ -538,6 +538,26 @@ const quests = [
     "eventLink": "https://rioc.ny.gov/",
     "stamp": "Skyline Explorer",
     "description": "Enjoy skyline views from the iconic red tram. Estimated round-trip fare: $6."
+  },
+  {
+    "id": 25,
+    "title": "Monday Night Jazz at 11th St. Bar",
+    "shortName": "Jazz Night",
+    "duration": 60,
+    "category": "Music & Shows",
+    "solo": true,
+    "friends": true,
+    "cost": 0,
+    "location": "11th St. Bar, 510 East 11th Street, New York, NY 10009",
+    "borough": "Manhattan",
+    "eventType": "Recurring",
+    "startDate": "",
+    "endDate": "",
+    "openingHours": "Mondays, 8 PM – 11 PM. Check the venue calendar for changes.",
+    "rsvp": "No reservation listed for jazz. Check with the venue about seating.",
+    "source": "11th St. Bar",
+    "eventLink": "https://11thstbar.com/-events",
+    "description": "Hear live jazz in the East Village. There is no cover charge; drinks are separate. The suggested visit is one hour within the three-hour show."
   }
 
 ];
@@ -546,6 +566,7 @@ const quests = [
 // activity's opening days are unknown, even if it has a listed date range.
 // Weekdays use 0 for Sunday through 6 for Saturday.
 const questSchedules = {
+  25: { weekdays: [1] },
   3: {
     daily: true
   },

@@ -68,7 +68,7 @@ const tarotCards = [
     energyMessage: "Notice which places or people make you feel more present.",
     opportunityMessage: "Choose an outing you would be happy to share with someone.",
     guidanceMessage: "Let what you value decide between two appealing options.",
-    categories: ["Markets & Festivals", "Art & Culture"]
+    categories: ["Markets & Festivals", "Art & Culture", "Music & Shows"]
   },
   {
     id: "07",
@@ -188,7 +188,7 @@ const tarotCards = [
     energyMessage: "You can be curious even when you aren't sure what you want yet.",
     opportunityMessage: "Follow a visual detail, story, or view that sparks your imagination.",
     guidanceMessage: "Check practical details, then give yourself room to wander.",
-    categories: ["Art & Culture", "Hidden Gems"]
+    categories: ["Art & Culture", "Hidden Gems", "Music & Shows"]
   },
   {
     id: "19",
@@ -228,6 +228,7 @@ const tarotThemes = {
   "Pop-ups": ["Make room for the unexpected", "try something outside your usual routine"],
   "Hidden Gems": ["Take a second look", "see a familiar part of the city from a new angle"],
   "Art & Culture": ["See the familiar differently", "follow a detail, story, or idea that catches your attention"],
+  "Music & Shows": ["Listen for something new", "hear live music in a neighborhood setting"],
   "Markets & Festivals": ["Find joy in the little things", "browse among makers and seasonal finds at your own pace"],
   "Wellness & Outdoor": ["Find your own pace", "make time to move, slow down, or be outside"]
 };

@@ -24,13 +24,16 @@ function loadPlans() {
   saved.forEach(function (plan) {
     if (!plan || !["number", "string"].includes(typeof plan.id) ||
         !quests.some(function (quest) { return quest.id === plan.questId; }) ||
-        !validPlanDate(plan.date) || !validPlanTime(plan.time) ||
+        !validPlanDate(plan.date) ||
         plans.some(function (item) {
           return item.id === plan.id || (item.questId === plan.questId && item.date === plan.date);
         })) return;
     const completed = plan.completed === true && validPlanDate(plan.completedDate) && plan.completedDate <= today;
+    if (!completed && !validPlanTime(plan.time) && plan.time !== "") return;
     plans.push({
-      id: plan.id, questId: plan.questId, date: plan.date, time: plan.time, completed,
+      ...plan,
+      time: validPlanTime(plan.time) ? plan.time : "",
+      completed,
       completedDate: completed ? plan.completedDate : null
     });
   });
@@ -75,7 +78,7 @@ const planningHours = {
   1: [600, 1140], 3: [900, 1200], 11: [660, 1080], 12: [720, 1020],
   13: [1020, 1320], 14: [1020, 1200], 15: [660, 1080],
   16: [840, 1080], 17: [600, 1260], 18: [1020, 1140],
-  19: [600, 1260], 22: [600, 1020]
+  19: [600, 1260], 22: [600, 1020], 25: [1200, 1380]
 };
 
 function planAvailability(quest, date) {
@@ -455,9 +458,10 @@ function initCalendar() {
       title.textContent = quest.title;
       const meta = document.createElement("p");
       const moved = plan.completed && plan.completedDate !== plan.date;
+      const plannedTime = plan.time ? displayPlanTime(plan.time) : "";
       const timeLabel = moved
-        ? "Original plan: " + questDateFormatter.format(calendarDate(plan.date)) + " at " + displayPlanTime(plan.time)
-        : displayPlanTime(plan.time);
+        ? "Original plan: " + questDateFormatter.format(calendarDate(plan.date)) + (plannedTime ? " at " + plannedTime : "")
+        : plannedTime;
       meta.textContent = [timeLabel, quest.location, quest.duration + " minutes",
         questPriceLabel(quest, questSchedules[quest.id])].filter(Boolean).join(" · ");
       const status = document.createElement("strong");
@@ -476,6 +480,9 @@ function initCalendar() {
           else openCompletion(plan, quest);
         })
       );
+      if (plan.completed) {
+        actions.appendChild(planButton("Edit Completion Date", function () { openCompletion(plan, quest); }));
+      }
       card.append(category, title, meta, status, actions);
       list.appendChild(card);
     });
@@ -508,7 +515,11 @@ function initCalendar() {
     completingId = plan.id;
     const date = completeDialog.querySelector("#completion-date");
     date.max = newYorkDateKey();
-    date.value = date.max;
+    date.value = plan.completed ? plan.completedDate : date.max;
+    completeDialog.querySelector("#completion-title").textContent =
+      plan.completed ? "Edit Completion Date" : "Mark as Completed";
+    completeDialog.querySelector('button[type="submit"]').textContent =
+      plan.completed ? "Save Date" : "Mark as Completed";
     completeDialog.querySelector("#completion-quest").textContent = quest.title;
     completeDialog.querySelector("#completion-error").hidden = true;
     completeDialog.showModal();
@@ -535,8 +546,10 @@ function initCalendar() {
       render();
       return true;
     }
+    const editingDate = Boolean(date && plan.completed);
     plan.completed = Boolean(date);
     plan.completedDate = date;
+    if (!date) delete plan.completedTime;
     if (!savePlans(latest)) {
       const message = "Your browser could not save this change.";
       if (completeDialog.open) {
@@ -548,7 +561,9 @@ function initCalendar() {
     }
     plans = latest;
     showDay(displayPlanDate(plan));
-    showFeedback(date ? "Quest marked as completed." : "Quest restored to its planned date.");
+    if (editingDate) showFeedback("Completion date updated.");
+    else if (date) showFeedback("Quest marked as completed.");
+    else showFeedback("Quest restored to its planned date.");
     render();
     return true;
   }
