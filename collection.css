@@ -1,19 +1,22 @@
-@font-face {
-  font-family: "Bodoni Moda";
-  src: url("assets/fonts/BodoniModa-500.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-.collection-page #memory-wall-title {
-  margin: 12px 0 44px;
+.stamp-summary {
+  margin: 13px 0 clamp(27px, 5vw, 45px);
   text-align: center;
-  font-family: "Bodoni Moda", Georgia, serif;
-  font-size: clamp(36px, 10vw, 42px);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: 0;
+}
+.stamp-summary-label {
+  display: inline-block;
+  padding: 6px 11px;
+  margin: 0;
+  border: 1px solid #C8BFAF;
+  border-radius: 999px;
+  background: #FAF7EF;
+  font-size: .7rem;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+#stamp-count {
+  margin: 7px 0 0;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .memory-month + .memory-month {
@@ -164,13 +167,6 @@
 @keyframes memory-details-enter {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-
-@media (min-width: 700px) {
-  .collection-page #memory-wall-title {
-    font-size: clamp(48px, 5vw, 60px);
-    margin: 18px 0 52px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -113,18 +113,12 @@ button:hover{
   letter-spacing:2px;
   color:#6c5b4e;
   font-weight:650}
-.explore-intro{
-  position:relative;
-  min-height:121px;
-  margin:10px 0 20px}
-.explore-intro h1{
-  max-width:75%;
-  font-size:clamp(31px,8vw,47px)}
-.explore-intro p{
-  font-size:14px;
-  margin:8px 0 0;
-  max-width:76%;
-  line-height:1.45}
+.explore-intro {
+  margin: 12px 0 21px;
+}
+.explore-intro h1 {
+  font-size: clamp(34px, 7vw, 49px);
+}
 .small-scribble{
   display:block;
   width:69px;
@@ -231,37 +225,9 @@ button:hover{
 .more-filter-button span{
   font-size:19px;
   vertical-align:middle}
-.surprise-banner{
-  width:100%;
-  border:1px solid #e8b663;
-  border-radius:20px;
-  background:#ffe4ab;
-  text-align:left;
-  padding:18px 20px;
-  display:flex;
-  min-height:174px;
-  justify-content:space-between;
-  align-items:center;
-  position:relative;
-  overflow:hidden;
-  background-image:linear-gradient(130deg,#ffe5b1,#fff0ca 60%,#ffe1a4)}
-.surprise-banner>div:first-child{
-  position:relative;
-  z-index:2}
-.surprise-banner h2{
-  font-size:clamp(25px,7vw,38px);
-  letter-spacing:-1px;
-  margin:9px 0 5px;
-  font-weight:900;
-  text-decoration:underline;
-  text-decoration-color:#edac20;
-  text-decoration-thickness:4px;
-  text-underline-offset:5px}
-.surprise-banner p{
-  font-size:12px;
-  line-height:1.3;
-  color:#5b4a36;
-  margin:8px 0 6px}
+.surprise-banner {
+  margin-bottom: 18px;
+}
 .arrow-disc{
   display:grid;
   place-items:center;
@@ -658,16 +624,67 @@ span.time-chip{display:inline-flex;align-items:center;justify-content:center}
 }
 
 /* Keep search, filter controls, and activity copy readable on small screens. */
-#quest-search,
 #empty-message,
-.explore-intro p,
-.surprise-banner p,
 .quest-description {
   font-size: 16px;
 }
 
+#page-explore .filter-panel {
+  padding: clamp(13px, 2.6vw, 20px);
+  padding-bottom: 5px;
+}
+.quest-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 13px;
+  margin-bottom: 12px;
+  border: 1px solid #BFB3A1;
+  border-radius: 12px;
+  background: #FFFCF6;
+  color: var(--muted);
+}
+.quest-search-field:focus-within {
+  border-color: #9D6617;
+  outline: 2px solid #E7B54F;
+  outline-offset: 2px;
+}
+.quest-search-field svg {
+  flex: 0 0 20px;
+}
+#quest-search {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  border: 0;
+  outline: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+#time-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
 #time-buttons .time-chip {
   min-height: 44px;
+  padding: 5px 2px;
+  border-color: #BFB3A1;
+  font-size: clamp(11px, 3vw, 13px);
+  white-space: nowrap;
+}
+#time-buttons .time-chip.is-selected {
+  border-color: #B97A00;
+}
+@media (min-width: 700px) {
+  #time-buttons {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+  }
 }
 
 .nav-link[aria-disabled="true"] {

@@ -1,20 +1,76 @@
 /* Surprise Me uses Explore's paper, ink, typography, and navigation. */
 .tarot-entry {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 98px;
+  overflow: hidden;
+  padding: 13px 115px 13px 15px;
+  border: 1px solid #C8BFAF;
+  border-radius: 12px;
+  background: #FAF7EF;
+  color: var(--ink);
   text-align: left;
-  text-decoration: inherit;
 }
 
-.tarot-entry::after {
-  content: " ↗";
-  font-size: .58em;
-  vertical-align: top;
+.tarot-entry:hover,
+.tarot-entry:focus-visible {
+  border-color: #A57D38;
+  background: #FFF9E9;
+}
+
+.tarot-entry-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.tarot-entry-title {
+  font-weight: 820;
+  font-size: clamp(1.05rem, 3.7vw, 1.25rem);
+  letter-spacing: -.028em;
+  line-height: 1.24;
+}
+
+.tarot-entry-note {
+  color: #645845;
+  font-size: .8rem;
+  line-height: 1.35;
+}
+
+.tarot-entry-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 118px;
+  pointer-events: none;
+}
+
+.tarot-entry-art img {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  width: 67px;
+  height: auto;
+  filter: drop-shadow(0 2px 3px #30200338);
+}
+
+.tarot-entry-art img:first-child {
+  transform: translateX(-9px) rotate(-13deg);
+}
+
+.tarot-entry-art img:last-child {
+  transform: translateX(3px) rotate(13deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarot-entry-art img:last-child {
+    transition: transform 260ms ease;
+  }
+
+  .tarot-entry:is(:hover, :focus-visible, :active) .tarot-entry-art img:last-child {
+    transform: translate(8px, -9px) rotate(18deg);
+  }
 }
 
 .tarot-room {

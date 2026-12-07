@@ -16,20 +16,17 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to activities</a>
   <div class="app-shell">
-    <header class="site-header">
-      <a href="index.html" class="wordmark">NYC SIDE QUEST<span class="rays">✳</span></a>
-    </header>
     <main id="main-content">
       <section class="page" id="page-explore" data-page="explore">
-        <div class="explore-intro"><div><h1 id="explore-title">Where to next?</h1><p>Your next little adventure starts here.
-
-        </p>
-        <span class="small-scribble"></span></div></div>
+        <div class="explore-intro"><h1 id="explore-title">Where to next?</h1></div>
         <section class="filter-panel paper-panel">
           <h2 class="eyebrow" id="free-time-heading">Quick Filter</h2>
           <!-- Week 10: Search input for filtering Quest cards as the user types. -->
-          <label for="quest-search">Search activities</label>
-          <input type="text" id="quest-search" placeholder="Try park or bridge">
+          <div class="quest-search-field">
+            <label class="sr-only" for="quest-search">Search activities</label>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.75"/><path d="m15 15 4 4"/></svg>
+            <input type="search" id="quest-search" placeholder="Search activities">
+          </div>
 
           <div class="time-buttons" id="time-buttons">
             <button type="button" class="time-chip" id="all-filter">
@@ -99,11 +96,17 @@
             </div>
           </details>
         </section>
-        <section class="surprise-banner">
-          <div>
-            <h2><button class="tarot-entry" type="button" id="surprise-entry" aria-controls="surprise-room">Surprise Me!</button></h2>
-            <p>Draw three tarot cards for a New York side quest.</p>
-          </div>
+        <section class="surprise-banner" aria-label="Surprise Me">
+          <button class="tarot-entry" type="button" id="surprise-entry" aria-controls="surprise-room">
+            <span class="tarot-entry-copy">
+              <span class="tarot-entry-title">Surprise Me!</span>
+              <span class="tarot-entry-note">See what tarot has in store for you today.</span>
+            </span>
+            <span class="tarot-entry-art" aria-hidden="true">
+              <img src="assets/tarot/back.png" alt="">
+              <img src="assets/tarot/back.png" alt="">
+            </span>
+          </button>
         </section>
         <div class="section-heading">
           <h2>Little adventures to try</h2>

@@ -440,6 +440,66 @@ function initCalendar() {
     return button;
   }
 
+  function completionSlider(plan, quest) {
+    const slider = document.createElement("button");
+    slider.type = "button";
+    slider.className = "completion-slider";
+    slider.setAttribute("aria-label", "Slide to complete " + quest.shortName);
+    slider.innerHTML = '<span class="completion-thumb" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11m-4-4 4 4-4 4"/></svg></span><span>Slide to complete</span>';
+    const thumb = slider.querySelector(".completion-thumb");
+    let pointer = null;
+    let startX = 0;
+    let progress = 0;
+
+    slider.addEventListener("pointerdown", function (event) {
+      if (!event.isPrimary || event.button !== 0 || !thumb.contains(event.target)) return;
+      pointer = event.pointerId;
+      startX = event.clientX;
+      slider.setPointerCapture(pointer);
+      slider.classList.add("is-dragging");
+    });
+    slider.addEventListener("pointermove", function (event) {
+      if (event.pointerId !== pointer) return;
+      const travel = slider.clientWidth - thumb.offsetWidth - 8;
+      progress = Math.max(0, Math.min(1, (event.clientX - startX) / travel));
+      slider.style.setProperty("--slide-progress", progress);
+    });
+
+    function resetSlide() {
+      pointer = null;
+      progress = 0;
+      slider.classList.remove("is-dragging");
+      slider.style.removeProperty("--slide-progress");
+    }
+
+    slider.addEventListener("pointerup", function (event) {
+      if (event.pointerId !== pointer) return;
+      const completedSlide = progress >= 0.85;
+      resetSlide();
+      if (completedSlide) openCompletion(plan, quest);
+    });
+    slider.addEventListener("pointercancel", resetSlide);
+    slider.addEventListener("lostpointercapture", resetSlide);
+    slider.addEventListener("click", function (event) {
+      // Native button activation via Enter, Space or assistive technology.
+      if (event.detail === 0) openCompletion(plan, quest);
+    });
+    return slider;
+  }
+
+  document.addEventListener("click", function (event) {
+    list.querySelectorAll(".calendar-plan-more[open]").forEach(function (more) {
+      if (!more.contains(event.target)) more.open = false;
+    });
+  });
+
+  list.addEventListener("keydown", function (event) {
+    const more = event.target.closest(".calendar-plan-more[open]");
+    if (event.key !== "Escape" || !more) return;
+    more.open = false;
+    more.querySelector("summary").focus({ preventScroll: true });
+  });
+
   function renderDayQuests() {
     const daily = plansForDay(selectedDay);
     document.getElementById("calendar-selected-date").textContent = planDateFormat.format(calendarDate(selectedDay));
@@ -462,28 +522,63 @@ function initCalendar() {
       const timeLabel = moved
         ? "Original plan: " + questDateFormatter.format(calendarDate(plan.date)) + (plannedTime ? " at " + plannedTime : "")
         : plannedTime;
-      meta.textContent = [timeLabel, quest.location, quest.duration + " minutes",
+      meta.textContent = [timeLabel, quest.duration + " minutes",
         questPriceLabel(quest, questSchedules[quest.id])].filter(Boolean).join(" · ");
+      const location = document.createElement("p");
+      location.className = "calendar-plan-location";
+      location.textContent = quest.location;
       const status = document.createElement("strong");
       status.className = plan.completed ? "calendar-completed" : "calendar-planned";
-      status.textContent = plan.completed ? "Completed" : "Planned";
-      const actions = document.createElement("div");
+      status.textContent = plan.completed ? "✓ Completed" : "Planned";
+      const heading = document.createElement("header");
+      heading.className = "calendar-plan-heading";
+      heading.append(category, status);
+
+      const actions = document.createElement("footer");
       actions.className = "calendar-plan-actions";
-      actions.append(
-        planButton("View Details", function (event) { openQuestDetails(quest.id, event.currentTarget); }),
-        planButton("Edit Plan", function (event) { openPlanDialog(quest, plan, event.currentTarget); }),
-        planButton("Remove from Calendar", function () {
-          if (window.confirm("Remove " + quest.title + " from your calendar?")) removeQuest(plan.id);
-        }),
-        planButton(plan.completed ? "Undo Completion" : "Mark as Completed", function () {
-          if (plan.completed) updateCompletion(plan.id, null);
-          else openCompletion(plan, quest);
-        })
-      );
-      if (plan.completed) {
-        actions.appendChild(planButton("Edit Completion Date", function () { openCompletion(plan, quest); }));
+      const view = planButton("View details", function (event) {
+        openQuestDetails(quest.id, event.currentTarget);
+      });
+      view.classList.add("plan-view-details");
+
+      const more = document.createElement("details");
+      more.className = "calendar-plan-more";
+      const summary = document.createElement("summary");
+      summary.innerHTML = 'More <span aria-hidden="true">···</span>';
+      const menu = document.createElement("div");
+      menu.className = "calendar-plan-menu";
+      function manage(label, action) {
+        return planButton(label, function () {
+          more.open = false;
+          summary.focus({ preventScroll: true });
+          action();
+        });
       }
-      card.append(category, title, meta, status, actions);
+      menu.appendChild(manage("Edit plan", function () { openPlanDialog(quest, plan, summary); }));
+      if (plan.completed) {
+        menu.append(
+          manage("Edit completion date", function () { openCompletion(plan, quest); }),
+          manage("Undo completion", function () { updateCompletion(plan.id, null); })
+        );
+      }
+      const remove = manage("Remove from Calendar", function () {
+        if (window.confirm("Remove " + quest.title + " from your calendar?")) removeQuest(plan.id);
+      });
+      remove.classList.add("plan-remove");
+      menu.appendChild(remove);
+      more.append(summary, menu);
+      more.addEventListener("toggle", function () {
+        if (!more.open) return;
+        const trigger = summary.getBoundingClientRect();
+        const nav = document.querySelector(".bottom-bar");
+        const visibleBottom = nav ? nav.getBoundingClientRect().top : window.innerHeight;
+        more.classList.toggle("opens-up",
+          trigger.bottom + menu.offsetHeight + 4 > visibleBottom &&
+          trigger.top > menu.offsetHeight + 4);
+      });
+      actions.append(view, more);
+      card.append(heading, title, meta, location, actions);
+      if (!plan.completed) card.appendChild(completionSlider(plan, quest));
       list.appendChild(card);
     });
   }

@@ -249,6 +249,17 @@ function initCollection() {
     monthList.replaceChildren();
 
     const monthKeys = Object.keys(months).sort().reverse();
+    const stampCount = completed.filter(function (plan) {
+      return Boolean(stickerArt[plan.questId]);
+    }).length;
+    const boroughs = new Set();
+    completed.forEach(function (plan) {
+      const quest = quests.find(function (item) { return item.id === plan.questId; });
+      if (quest && quest.borough) boroughs.add(quest.borough);
+    });
+    document.getElementById("stamp-count").textContent =
+      stampCount + (stampCount === 1 ? " stamp collected" : " stamps collected") + " · " +
+      boroughs.size + (boroughs.size === 1 ? " borough explored" : " boroughs explored");
     empty.hidden = monthKeys.length > 0;
     document.getElementById("memory-empty-message").textContent =
       completed.length ? "No stickers collected yet." : "No completed quests yet.";
